@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#080e17">
+  <title>Ninth Signal — Operator</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/operator.css">
+</head>
+<body class="operator">
+  <header>
+    <a class="brand" href="/"><span class="mark">◈</span> NINTH<span class="accent">SIGNAL</span><sup>09</sup></a>
+    <div class="status"><i aria-hidden="true"></i><span>OPERATOR</span><span class="sep">/</span> LOCAL CONTROL</div>
+  </header>
+
+  <main class="operator-main">
+    <section id="login-panel" class="panel login-panel" aria-labelledby="login-heading">
+      <p class="eyebrow"><span class="index">AUTH</span> OPERATOR ACCESS</p>
+      <h1 id="login-heading">Local control</h1>
+      <p class="lede">Sign in to pause the kiosk, back up the database, or start a new event.</p>
+      <form id="login-form">
+        <div class="field">
+          <label for="password">Operator password</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" required autofocus>
+        </div>
+        <button id="login-submit" class="primary" type="submit">Sign in <span aria-hidden="true">↗</span></button>
+      </form>
+      <p id="login-error" class="form-error" role="alert"></p>
+      <p class="micro note">PASSWORD LIVES IN data/operator-password.txt WHEN GENERATED LOCALLY</p>
+    </section>
+
+    <section id="console" hidden>
+      <div class="console-head">
+        <div>
+          <p class="eyebrow"><span class="index">OP</span> OPERATOR CONSOLE</p>
+          <h1>Signal control</h1>
+        </div>
+        <div class="head-actions">
+          <span id="mode-badge" class="badge">PRACTICE</span>
+          <span id="pause-badge" class="badge is-running">RUNNING</span>
+          <button id="logout" type="button" class="ghost">Log out</button>
+        </div>
+      </div>
+
+      <div id="recovery-banner" class="banner" role="alert" hidden>
+        <h2>Recovery mode</h2>
+        <p id="recovery-text">The database could not be read.</p>
+        <p>Player traffic is stopped until this is resolved. Pick a known-good backup in the Backups panel and restore it, or start a new event if the data is disposable. Restore does not require a pause while in recovery.</p>
+      </div>
+
+      <p id="status-line" class="status-line" role="status" aria-live="polite"></p>
+
+      <div class="console-grid">
+        <section class="panel span-7" aria-labelledby="mission-heading">
+          <h2 id="mission-heading">Mission</h2>
+          <dl class="facts">
+            <div><dt>Mode</dt><dd id="f-mode">—</dd></div>
+            <div><dt>Engine</dt><dd id="f-engine">—</dd></div>
+            <div><dt>Kiosk</dt><dd id="f-paused">—</dd></div>
+            <div><dt>Mission</dt><dd id="f-mission">—</dd></div>
+            <div><dt>Session</dt><dd id="f-session">—</dd></div>
+            <div><dt>Password source</dt><dd id="f-password" class="dim">—</dd></div>
+          </dl>
+          <div class="progress-row">
+            <span class="micro">COLLECTIVE PROGRESS</span>
+            <strong id="f-progress">0 / 9</strong>
+          </div>
+          <progress id="mission-meter" max="9" value="0" aria-label="Mission progress">0 of 9</progress>
+        </section>
+
+        <section class="panel span-5" aria-labelledby="database-heading">
+          <h2 id="database-heading">Database</h2>
+          <dl class="facts">
+            <div><dt>Contributions</dt><dd id="d-contributions">0</dd></div>
+            <div><dt>Receipts</dt><dd id="d-receipts">0</dd></div>
+            <div><dt>Archive</dt><dd id="d-archive">0</dd></div>
+            <div><dt>Events</dt><dd id="d-events">0</dd></div>
+          </dl>
+          <p class="micro reconcile-label">RECONCILIATION</p>
+          <p id="f-reconcile" class="reconcile">—</p>
+        </section>
+
+        <section class="panel span-12" aria-labelledby="analytics-heading">
+          <h2 id="analytics-heading">Analytics</h2>
+          <div class="counters">
+            <div class="counter"><b id="a-started">0</b><span>Sessions</span></div>
+            <div class="counter"><b id="a-accepted">0</b><span>Accepted</span></div>
+            <div class="counter"><b id="a-assisted">0</b><span>Assisted</span></div>
+            <div class="counter"><b id="a-completed">0</b><span>Completed</span></div>
+            <div class="counter"><b id="a-abandoned">0</b><span>Abandoned</span></div>
+            <div class="counter"><b id="a-rejected">0</b><span>Rejected</span></div>
+            <div class="counter"><b id="a-missions">0</b><span>Missions</span></div>
+            <div class="counter"><b id="a-seconds">0s</b><span>Active time</span></div>
+          </div>
+        </section>
+
+        <section class="panel span-7" aria-labelledby="actions-heading">
+          <h2 id="actions-heading">Actions</h2>
+          <div class="action-grid">
+            <button id="pause-toggle" type="button">Pause kiosk</button>
+            <button id="backup" type="button">Backup database</button>
+            <a id="export" class="button" href="/api/operator/export" download>Export JSON</a>
+            <button id="new-event" type="button" class="danger">New event…</button>
+          </div>
+          <p id="backup-result" class="backup-result micro" role="status" aria-live="polite"></p>
+        </section>
+
+        <section class="panel span-5" aria-labelledby="backups-heading">
+          <h2 id="backups-heading">Backups</h2>
+          <div class="backup-row">
+            <div class="field">
+              <label for="backup-select">Backup file</label>
+              <select id="backup-select">
+                <option value="">Loading…</option>
+              </select>
+            </div>
+          </div>
+          <p id="backup-detail" class="micro"></p>
+          <div class="action-grid">
+            <button id="restore" type="button" disabled>Restore selected</button>
+            <button id="refresh-backups" type="button" class="ghost">Refresh list</button>
+          </div>
+          <p id="restore-hint" class="micro restore-hint">Restore requires a paused kiosk or recovery mode.</p>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>LOCAL ONLY / 127.0.0.1</span>
+    <a href="/">Kiosk display ↗</a>
+  </footer>
+
+  <script type="module" src="/operator.js"></script>
+</body>
+</html>
