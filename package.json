@@ -1,0 +1,19 @@
+{
+  "name": "ninth-signal",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "engines": {"node": ">=22.13"},
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test tests/unit tests/property tests/integration",
+    "test:unit": "node --test tests/unit",
+    "test:property": "node --test tests/property",
+    "test:property:full": "node scripts/test-full.mjs",
+    "test:integration": "node --test tests/integration",
+    "test:contrast": "node scripts/contrast.mjs",
+    "check:wiring": "node scripts/wiring-check.mjs",
+    "soak": "node scripts/soak.mjs",
+    "verify:export": "node scripts/verify.mjs"
+  }
+}
