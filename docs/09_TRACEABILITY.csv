@@ -1,0 +1,22 @@
+requirement,priority,task,acceptance,status
+R01,P0,T01,Observe 30 first-time users; >=24 start unaided within 10 seconds.,NOT RUN
+R02,P0,T02,Exhaustive solver checks each accepted prefix; 10000 seeded missions.,AUTOMATED PASS - see docs/11
+R03,P0,T03,Tamper with each field; verifier rejects.,AUTOMATED PASS - see docs/11
+R04,P0,T04,Concurrent duplicate and stale requests never double count.,NOT RUN
+R05,P0,T05,Test all terminal paths and next session.,NOT RUN
+R06,P0,T06,"Crash before/after ninth commit; finale recoverable, no duplicate credit.",NOT RUN
+R07,P0,T07,Switch modes and inspect exported counts.,NOT RUN
+R08,P0,T08,Disconnect network and complete nine sessions.,NOT RUN
+R09,P0,T09,Manual keyboard and screen reader audit; automated contrast checks.,NOT RUN
+R10,P0,T10,Kill process at commit boundaries; restore corrupted copy.,NOT RUN
+R11,P0,T11,Unauthorized calls denied; reset preserves archive.,NOT RUN
+R12,P0,T12,"Inspect schema, logs, network and exports.",NOT RUN
+R13,P0,T13,Measure 100 sessions and 12h soak; publish hardware and results.,NOT RUN
+R14,P1,T14,Disconnect/reconnect; state catches up without writes.,NOT RUN
+R15,P0,T15,Reconcile event log against database totals.,AUTOMATED PASS - see docs/11
+R16,P0,T16,Clean machine installation by independent tester.,NOT RUN
+R17,P0,T17,Review dated artifacts; no fabricated usage.,NOT RUN
+R18,P0,T18,Claim-to-evidence checklist and official rules review.,NOT RUN
+R19,P1,T19,Run same invariant suite for every skin.,AUTOMATED PASS - see docs/11
+R20,P0,T20,Abandon at every screen; next player starts clean.,NOT RUN
+R21,P0,T21,Counterbalanced study >=30 participants; report raw aggregate counts and limitations.,NOT RUN

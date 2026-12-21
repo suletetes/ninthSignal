@@ -1,0 +1,8 @@
+# NINTH SIGNAL ∞ | Master specification v1.0
+Status: partially implemented. See docs/11_IMPLEMENTATION_STATUS.md for evidence and remaining gates. Category 3, Cloud9 × JetBrains. Read in numbered order. Requirements are normative; design implements them; tasks and acceptance matrix track them. No score or novelty guarantee.
+## Product
+Nine strangers can contribute sequentially to a shared puzzle. Each session is independently satisfying; each accepted contribution changes the feasible solution space. The finale reveals a verified chain, not merely a progress bar. Original abstract signal-routing world, no licensed esports assets required. One kiosk is the release baseline; spectator display optional, read-only. No accounts, network, LLM, GRID or personal identifiers.
+## Scope decisions
+TypeScript, Vite, DOM/SVG, local Node service and SQLite, WebStorm + Junie actual usage; Windows desktop Chromium kiosk primary, other platforms best effort. Chosen for accessible UI and fast iteration; Rider is recommended, not mandatory per rules. Single writer, no distributed sync. Prioritize one excellent puzzle family before optional content. No public deployment required. Confirm official deadline and all eligibility rules before submission.
+## Release gates
+G0 rules and licenses; G1 mathematical correctness; G2 complete vertical slice; G3 accessibility and recovery; G4 observed human fun and throughput; G5 reproducible packaging and honest demo. All P0 tests must pass, no unresolved critical defects. P1 may be cut with explicit disclosure. Infinity/100 is an ambition, not a measured score.

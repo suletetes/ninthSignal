@@ -1,0 +1,4 @@
+# NINTH SIGNAL — visual system v2
+Original direction: restrained cinematic signal laboratory, not a SaaS dashboard. Reference principles: Linear spacing, Vercel hierarchy, Raycast dark-interface craft; no copied assets.
+Tokens: background #080e17, panel #101b28, border #293b4b, text #f0f6f8, muted #a0b2c3, verified #65efd2, attention #f4c77b. Use system sans for display and local monospace for telemetry. Spacing 4/8/12/16/24/32/48/72. One dominant action per screen. Network uses labeled nodes, not color alone. Mobile play replaces intro; desktop uses split layout. Spectator hides player controls. Reduced-motion preference respected. No external fonts or network assets.
+Remaining: rendered visual review at 360/390/768/1440 and large kiosk, contrast audit, keyboard/screen-reader walkthrough, richer finale, animation and sound design, usability tests, session recovery and backend hardening. Do not claim verified quality until these are complete.
