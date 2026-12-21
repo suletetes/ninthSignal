@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080e17">
+<title>Ninth Signal — The network remembers</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="/"><span class="mark">◈</span> NINTH<span class="accent">SIGNAL</span><sup>09</sup></a>
+  <div class="status">
+    <button id="mute" class="icon" type="button" aria-pressed="false" aria-label="Sound: off. Enable sound.">♪ off</button>
+    <i aria-hidden="true"></i><span id="mode">CONNECTING</span><span class="sep">/</span> LOCAL SYSTEM
+  </div>
+</header>
+<main>
+  <section class="intro" id="intro">
+    <p class="eyebrow"><span class="index">01</span> THE COLLECTIVE EXPERIMENT</p>
+    <h1>The network<br> <em>remembers.</em></h1>
+    <p class="lede">Nine strangers. Nine signals. One shared mission. Leave something only the next player can build on.</p>
+    <div class="network">
+      <div class="network-top"><span>NETWORK / 09</span><span id="mission">—</span></div>
+      <div id="nodes" class="nodes"></div>
+      <div class="network-bottom">
+        <div><span class="micro">SIGNALS VERIFIED</span><strong id="count">00 / 09</strong></div>
+        <div><span class="micro" id="possibilities-label">POSSIBLE STATES</span><strong id="possibilities">—</strong></div>
+      </div>
+      <progress id="meter" max="9" value="0" aria-label="Collective progress"></progress>
+      <p id="progress" class="micro"></p>
+    </div>
+    <button id="start" class="primary" type="button" disabled>Establish connection <span aria-hidden="true">↗</span></button>
+    <p class="micro note">NO ACCOUNT · NO DOWNLOAD · YOUR SIGNAL MATTERS</p>
+  </section>
+
+  <section id="play" hidden aria-labelledby="play-title">
+    <p class="eyebrow"><span class="index">02</span> SIGNAL ACQUISITION</p>
+    <h1 id="play-title">Find the live exit.</h1>
+    <p class="lede">Follow the directed links from IN. Only one exit is reachable.</p>
+    <p id="timer" class="timer" role="timer" aria-live="off"></p>
+    <div id="graph"></div>
+    <details>
+      <summary>Read network as text</summary>
+      <p id="edges"></p>
+    </details>
+    <div id="choices" role="group" aria-label="Choose the reachable exit"></div>
+    <div class="actions">
+      <button id="hint" type="button">Request hint</button>
+      <button id="quit" type="button">Leave session</button>
+    </div>
+  </section>
+
+  <section id="finale" hidden aria-labelledby="finale-title">
+    <p class="eyebrow"><span class="index">03</span> COLLECTIVE RESTORATION</p>
+    <h1 id="finale-title" tabindex="-1">The signal is whole.</h1>
+    <p class="lede">Nine contributions. One verified chain. This is the mission's solution, replayed from the first signal to the ninth.</p>
+    <div id="chain" class="chain" aria-label="Nine restored signals"></div>
+    <div class="actions">
+      <button id="replay" type="button">Replay sequence</button>
+      <button id="skip" type="button">Skip</button>
+      <button id="continue" class="primary" type="button">Begin a new mission <span aria-hidden="true">↗</span></button>
+    </div>
+  </section>
+
+  <section id="handoff" hidden aria-labelledby="handoff-title">
+    <p class="eyebrow"><span class="index">04</span> HANDOFF</p>
+    <h1 id="handoff-title">Pass the kiosk.</h1>
+    <p class="lede">The mission is archived and a fresh one is ready. The next stranger starts from a clean slate.</p>
+    <p class="handoff-count" id="handoff-count">Returning to attract mode…</p>
+  </section>
+
+  <aside id="standby">
+    <span class="micro">FIELD GUIDE / 001</span>
+    <div class="guide-art" aria-hidden="true"><span>◈</span></div>
+    <h2>Small action.<br>Shared outcome.</h2>
+    <div class="guide-step"><b>01</b><span>Trace a signal through the network.</span></div>
+    <div class="guide-step"><b>02</b><span>Choose the reachable exit.</span></div>
+    <div class="guide-step"><b>03</b><span>Pass a verified contribution forward.</span></div>
+  </aside>
+
+  <section id="feedback" role="status" aria-live="polite" hidden></section>
+</main>
+<footer>
+  <span>OFFLINE FIRST / NO PERSONAL DATA</span>
+  <span><a href="/spectator">Spectator display ↗</a> · <a href="/operator">Operator ↗</a></span>
+</footer>
+<script type="module" src="/app.js"></script>
+</body>
+</html>
