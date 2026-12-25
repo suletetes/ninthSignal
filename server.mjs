@@ -308,7 +308,8 @@ export function startServer(options = {}) {
       res.end(JSON.stringify(payload));
     };
     try {
-      if (req.headers.host !== `127.0.0.1:${server.address().port}`) return send(403, {error: 'forbidden host', code: 'FORBIDDEN'});
+      const host = req.headers.host;
+      if (!host || host !== `127.0.0.1:${server.address().port}`) return send(403, {error: 'forbidden host', code: 'FORBIDDEN'});
       const path = req.url.split('?')[0];
 
       if (req.method === 'GET') {
@@ -359,6 +360,7 @@ export function startServer(options = {}) {
       }
       let body;
       try { body = JSON.parse(raw || '{}'); } catch { return send(400, {error: 'invalid JSON', code: 'INVALID_JSON'}); }
+      if (!body || typeof body !== 'object' || Array.isArray(body)) return send(400, {error: 'invalid JSON object', code: 'INVALID_JSON'});
       // Accept the normative route shape /api/session/:id/{answer,hint,heartbeat,quit}
       // as well as the flat /api/<action> shape used by the seed client.
       const sessionRoute = path.match(/^\/api\/session\/([^/]+)\/(answer|hint|heartbeat|quit)$/);
