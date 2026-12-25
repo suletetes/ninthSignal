@@ -10,13 +10,14 @@ Last updated: 21 Dec 2026. Automated evidence only. This project is **not releas
 | Engine property | `npm run test:property` (200 missions) | 3 passed |
 | Engine property, formal size | `npm run test:property:full` (10000 missions x 9 prefixes) | passed (~26s) |
 | API integration | `npm run test:integration` | 19 passed (14 API + 5 operator) |
+| Adversarial live API | `npm run test:adversarial` | 10 passed (fuzzing, hostile headers, injection, concurrency, path traversal, operator brute force, mixed load); see `docs/14_ADVERSARIAL_AUDIT.md` |
 | Contrast gate | `npm run test:contrast` | 10/10 pairs >= WCAG AA |
 | Frontend wiring | `npm run check:wiring` | 68 ids referenced, none missing |
 | Rendered browser review | in-app Chromium | attract, play, finale, handoff, operator and spectator rendered; a full nine-slot mission played through the real UI; axe-core clean on all six surfaces; 360/390/768/1440 viewport checks; console clean |
 | Shortened soak | `SOAK_MS=180000 npm run soak` | 124168 requests, 0 errors, p95 2.49ms, 3652 missions |
 | Memory-trend soak | `SOAK_MS=360000 npm run soak` | 173842 requests, 0 errors, p95 3.69ms, 5113 missions; RSS 59.8 → 167.4 MB at 6 min vs 58.1 → 164.6 MB at 3 min (plateau, no linear growth) |
 | 12-hour soak | EC2 t4g.micro (ARM64, Amazon Linux 2023, Node 24.24.0), paced 20s/mission, result in S3 | 73304 requests, 0 errors, p95 1.76ms, 19404 accepted = 2156 missions × 9, RSS 60.9 → 115.6 MB (no leak), DB 48 MB. Not the declared reference kiosk machine |
-| All automated | `npm test` | 35 passed |
+| All automated | `npm test` | 45 passed |
 
 The property suite validates every accepted prefix: graph invariants, exactly one reachable exit, acyclicity, determinism, strict nonempty count reduction (3^(9-k) → 3^(8-k)), certificate chain verification, unique solution after nine, and tamper rejection. Integration suites cover the nine-slot flow, finale/ack/archive, idempotent replays, stale versions, wrong answers, hints and guided assist, expiry, resume, pause/deadline shift, Host/Origin/CSRF, payload limits, seed privacy on public surfaces, mode separation, restart replay, corruption → recovery → restore, backup checksum validation, archive preservation, analytics reconciliation and the operator certificate verifier.
 
@@ -27,7 +28,7 @@ The property suite validates every accepted prefix: graph invariants, exactly on
 | R01 onboarding | PARTIAL | Single CTA, inherited state always visible, no registration; attract and play screens reviewed in a real browser | 30 first-time-user observation (>=24 start within 10s) |
 | R02 puzzle correctness | AUTOMATED PASS | Validated generator, exhaustive prefix checks, 10000-mission run | Independent human review of the math |
 | R03 certificate | AUTOMATED PASS | Canonical hashes, tamper rejection per field, offline verifier CLI | — |
-| R04 atomic commit | PARTIAL | Transaction, unique(mission,slot), idempotency receipts, stale rejection | True concurrent-request load test |
+| R04 atomic commit | AUTOMATED PASS | Transaction, unique(mission,slot), idempotency receipts, stale rejection; 40 same-key and 25 distinct-key concurrent bursts commit exactly once | — |
 | R05 failure recovery | PARTIAL | Wrong answer safe, retry, hints → guided route, quit/expiry, next session clean | Exhaustive manual walk of every terminal path |
 | R06 finale | PARTIAL | Nine-accepted reveal, playback/replay/skip, ack archives, restart-safe | Kill-process at commit boundaries |
 | R07 modes | AUTOMATED PASS | Separate practice/live databases, mode badges, export counts | Operator switching is restart-based (documented) |

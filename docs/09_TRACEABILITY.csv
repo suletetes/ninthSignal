@@ -2,7 +2,7 @@ requirement,priority,task,acceptance,status
 R01,P0,T01,Observe 30 first-time users; >=24 start unaided within 10 seconds.,NOT RUN
 R02,P0,T02,Exhaustive solver checks each accepted prefix; 10000 seeded missions.,AUTOMATED PASS - see docs/11
 R03,P0,T03,Tamper with each field; verifier rejects.,AUTOMATED PASS - see docs/11
-R04,P0,T04,Concurrent duplicate and stale requests never double count.,NOT RUN
+R04,P0,T04,Concurrent duplicate and stale requests never double count.,AUTOMATED PASS - see docs/11
 R05,P0,T05,Test all terminal paths and next session.,NOT RUN
 R06,P0,T06,"Crash before/after ninth commit; finale recoverable, no duplicate credit.",NOT RUN
 R07,P0,T07,Switch modes and inspect exported counts.,NOT RUN
