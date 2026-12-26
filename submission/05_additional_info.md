@@ -16,7 +16,7 @@ Attach a zip of the offline kiosk release: `server.mjs`, `engine.mjs`, `public/`
 `N/A`
 
 ### Which category are you submitting for?
-`[FILL: exact category name from the official rules — project spec targets Category 3, Cloud9 × JetBrains]`
+`Category 3 (Event Mini Game)` — "Use a JetBrains tool (Rider recommended) to build a mini game playable at a Cloud9 booth or event." Source: official rules at `https://cloud9.devpost.com/rules` (verified 26 Dec 2026).
 
 ### Is your project new, or did it exist before November 17, 2026?
 `[FILL: New — OR — Existed before 17 Nov 2026]`

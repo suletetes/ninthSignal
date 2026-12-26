@@ -5,7 +5,7 @@ Submitter Type:            [FILL: Individual / Student / Team]
 Organization Name:         N/A
 Country of Residence:      [FILL]
 Canada province:           N/A
-Category:                  [FILL: confirm exact name from official rules]
+Category:                  Category 3 (Event Mini Game)
 New or pre-existing:       [FILL]
 Pre-existing explanation:  [FILL if pre-existing, else N/A]
 Public repo URL:           [FILL: make suletetes/ninthSignal public + add LICENSE]
