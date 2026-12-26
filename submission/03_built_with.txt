@@ -3,7 +3,8 @@ DEVPOST: BUILT WITH
 
 Paste the tag list from 03_built_with.md into "Built with" (up to 25 tags, 64 chars each).
 
-IMPORTANT: Only include "WebStorm" (or "JetBrains Air" / "Junie") if you
-actually used it. See 06_jetbrains_requirement.txt before finalizing.
+IMPORTANT: WebStorm and Junie are now included because genuine dated evidence
+exists in evidence/2026-12-26-jetbrains.md (commit 22679ee, 46 tests pass).
+Air is NOT included (not used).
 
 Zero third-party runtime dependencies. No external fonts, CDNs or assets.

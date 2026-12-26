@@ -11,8 +11,8 @@ Pre-existing explanation:  [FILL if pre-existing, else N/A]
 Public repo URL:           [FILL: make suletetes/ninthSignal public + add LICENSE]
 Demo URL:                  [FILL]
 Upload file:               zip of release (exclude data/, AWS CSV, secrets)
-JetBrains tools used:      None yet
-Junie used:                No
+JetBrains tools used:      WebStorm, Junie (26 Dec 2026 evidence)
+Junie used:                Yes
 Air used:                  No
 Bonus prize:               [FILL: No, or Yes + real showcase URL]
 AI tools:                  [FILL: honest list]

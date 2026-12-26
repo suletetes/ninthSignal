@@ -1,19 +1,18 @@
 DEVPOST: MAIN TECHNOLOGY / JETBRAINS
 ====================================
 
-STATUS: BLOCKING. R17 is not satisfied yet.
-See docs/11_IMPLEMENTATION_STATUS.md and docs/07_TEST_AND_AUDIT.md (A15).
+Answers (paste into the Devpost form):
+  JetBrains tools used:  WebStorm, Junie
+  Junie used:            Yes
+  Air used:              No
 
-To produce genuine evidence (NOT optional for this requirement):
-1. Open this repo in WebStorm (or another eligible JetBrains IDE).
-2. Do at least one REAL task with Junie (or Air), e.g. add a test, fix a
-   small bug, or improve an accessibility label.
-3. Review the diff in the IDE and run `npm test` from the IDE terminal.
-4. Save dated screenshots / notes in evidence/, with secrets redacted.
-5. Write evidence/YYYY-MM-DD-jetbrains.md describing what you asked, what
-   Junie did, what you reviewed, and the test result.
-6. Only THEN fill 06_jetbrains_requirement.md and the Devpost fields.
+Main technology explanation: see 06_jetbrains_requirement.md.
 
-Do NOT claim WebStorm, Junie, or Air usage that did not happen. Most of the
-current code was written by a non-JetBrains agent; the honest framing is a
-documented WebStorm/Junie review-and-improvement pass.
+Genuine evidence (dated 26 Dec 2026):
+  evidence/2026-12-26-jetbrains.md
+  commit 22679ee (created from WebStorm)
+  npm test: 46 passed, 0 failed
+
+[FILL] If you saved screenshots of the Junie diff and IDE test run, list their
+paths in evidence/2026-12-26-jetbrains.md (the exact filenames are already
+in the template). Do not fabricate screenshots.

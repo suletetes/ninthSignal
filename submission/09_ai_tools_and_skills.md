@@ -1,9 +1,10 @@
 ## AI tools leveraged
 
-- **General-purpose AI coding assistant (OpenCode, Claude-family agent):** used throughout development for architecture and specification design; implementing the deterministic puzzle engine, certificate verifier, Node/SQLite server and operator controls; the accessible kiosk/spectator/operator UI; automated test suites (unit, 10,000-mission property, integration, operator/recovery, and adversarial live-API); accessibility and contrast audits; and evidence documentation.
+- **General-purpose AI coding assistant (OpenCode, Claude-family agent):** used throughout development for architecture and specification design; implementing the deterministic puzzle engine, certificate verifier, Node/SQLite server and operator controls; the accessible kiosk/spectator/operator UI; automated test suites; accessibility and contrast audits; and evidence documentation.
+- **JetBrains Junie (inside WebStorm):** used on 26 Dec 2026 for a genuine, reviewed unit-test addition (`tests/unit/engine.test.mjs`, commit `22679ee`); see `evidence/2026-12-26-jetbrains.md`.
 - **AWS CLI:** used to run a 12-hour simulated-load soak on EC2 with results archived in S3.
 
-No JetBrains Junie or JetBrains Air was used yet. `[FILL: add any other AI tools you personally used, with dates]`
+No JetBrains Air was used.
 
 ## Skills developed
 

@@ -17,7 +17,7 @@ Last updated: 21 Dec 2026. Automated evidence only. This project is **not releas
 | Shortened soak | `SOAK_MS=180000 npm run soak` | 124168 requests, 0 errors, p95 2.49ms, 3652 missions |
 | Memory-trend soak | `SOAK_MS=360000 npm run soak` | 173842 requests, 0 errors, p95 3.69ms, 5113 missions; RSS 59.8 → 167.4 MB at 6 min vs 58.1 → 164.6 MB at 3 min (plateau, no linear growth) |
 | 12-hour soak | EC2 t4g.micro (ARM64, Amazon Linux 2023, Node 24.24.0), paced 20s/mission, result in S3 | 73304 requests, 0 errors, p95 1.76ms, 19404 accepted = 2156 missions × 9, RSS 60.9 → 115.6 MB (no leak), DB 48 MB. Not the declared reference kiosk machine |
-| All automated | `npm test` | 45 passed |
+| All automated | `npm test` | 46 passed |
 
 The property suite validates every accepted prefix: graph invariants, exactly one reachable exit, acyclicity, determinism, strict nonempty count reduction (3^(9-k) → 3^(8-k)), certificate chain verification, unique solution after nine, and tamper rejection. Integration suites cover the nine-slot flow, finale/ack/archive, idempotent replays, stale versions, wrong answers, hints and guided assist, expiry, resume, pause/deadline shift, Host/Origin/CSRF, payload limits, seed privacy on public surfaces, mode separation, restart replay, corruption → recovery → restore, backup checksum validation, archive preservation, analytics reconciliation and the operator certificate verifier.
 
@@ -41,7 +41,7 @@ The property suite validates every accepted prefix: graph invariants, exactly on
 | R14 spectator | PARTIAL | Read-only snapshot, no session details, 1s polling; rendered in the browser with no player controls | Reconnect testing in a browser |
 | R15 analytics | AUTOMATED PASS | Event log reconciles with contributions; practice distinguished by store | Operator dashboard use in real event |
 | R16 packaging | PARTIAL | Zero-dependency ESM, scripts, README, offline assets, checksummed backups; a clean checkout with no node_modules or data passes the full suite | Clean-machine install by an independent tester, license inventory |
-| R17 JetBrains | NOT RUN | Nothing claimed | Dated genuine IDE/Junie artifacts and human review |
+| R17 JetBrains | PARTIAL | Dated genuine WebStorm + Junie task on 26 Dec 2026: Junie added one unit test (`tests/unit/engine.test.mjs`), human diff review in WebStorm, commit `22679ee`, `npm test` 46/46; see `evidence/2026-12-26-jetbrains.md` | Attach the dated IDE diff and test screenshots to `evidence/` if saved |
 | R18 submission | NOT RUN | README and docs only | Claim-to-evidence checklist, official rules review, demo video |
 | R19 content variety | AUTOMATED PASS | Three authored, data-only skins (`?skin=`) that cannot influence the engine; the same invariant suite runs for every skin | Optional further authored skins |
 | R20 session isolation | PARTIAL | Expiry, quit, resume, fresh mission after finale; no prior input retained | Abandon-at-every-screen manual pass |

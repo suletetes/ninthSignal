@@ -15,7 +15,7 @@ R13,P0,T13,Measure 100 sessions and 12h soak; publish hardware and results.,NOT 
 R14,P1,T14,Disconnect/reconnect; state catches up without writes.,NOT RUN
 R15,P0,T15,Reconcile event log against database totals.,AUTOMATED PASS - see docs/11
 R16,P0,T16,Clean machine installation by independent tester.,NOT RUN
-R17,P0,T17,Review dated artifacts; no fabricated usage.,NOT RUN
+R17,P0,T17,Review dated artifacts; no fabricated usage.,PARTIAL - see evidence/2026-12-26-jetbrains.md
 R18,P0,T18,Claim-to-evidence checklist and official rules review.,NOT RUN
 R19,P1,T19,Run same invariant suite for every skin.,AUTOMATED PASS - see docs/11
 R20,P0,T20,Abandon at every screen; next player starts clean.,NOT RUN

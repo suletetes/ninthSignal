@@ -39,13 +39,13 @@ Run `npm start` on Node 22.13+ and open `http://127.0.0.1:4173`. No account, int
 Honest current status: no JetBrains IDE, Junie, or Air was used in the development recorded in this repository. Do not claim otherwise.
 
 ### Which JetBrains tools did you use?
-`None yet [FILL: update only if you genuinely use WebStorm/Rider/etc.]`
+`WebStorm`, `Junie` (26 Dec 2026; evidence in `evidence/2026-12-26-jetbrains.md`)
 
 ### Did you utilize JetBrains Junie?
-`No [FILL: change only after a genuine dated Junie task with evidence in evidence/]`
+`Yes` — one genuine dated task adding a unit test, diff reviewed in WebStorm, committed as `22679ee`, `npm test` 46/46 passed.
 
 ### Did you use JetBrains IDEs with Air?
-`No [FILL: change only after genuine Air usage]`
+`No`
 
 ### Methodology Write-up
 See `submission/07_methodology.md`:

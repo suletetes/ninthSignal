@@ -14,3 +14,4 @@ Offline-first
 Kiosk
 Puzzle Game
 WebStorm
+Junie
