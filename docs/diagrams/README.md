@@ -22,8 +22,10 @@ Requires `diagrams`-free pure Python + `cairosvg` + `pillow`. On Windows, Graphv
 ## Thumbnail / social card
 
 - [thumbnail.svg](thumbnail.svg) — original vector artwork: nine-node signal lattice, CORE 07/09, 4×4 routing network, typography
-- [thumbnail.png](thumbnail.png) — **3600 × 1890 px** (3× scale) for Devpost / README
-- [thumbnail-social.png](thumbnail-social.png) — **2400 × 1260 px** (2× scale)
+- [thumbnail.png](thumbnail.png) — **4800 × 2520 px** (4× scale) for Devpost / README
+- [thumbnail-social.png](thumbnail-social.png) — **3600 × 1890 px** (3× scale)
+
+All split-view PNGs are **4320 × 2340 px** (3× scale); the SVGs are resolution-independent.
 
 ![Ninth Signal thumbnail](thumbnail.png)
 
