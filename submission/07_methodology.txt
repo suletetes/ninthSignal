@@ -1,7 +1,12 @@
 DEVPOST: METHODOLOGY WRITE-UP
 =============================
 
-Paste submission/07_methodology.md. It describes the approach and how the
-tool solves the category's problem without unverified claims.
+Paste submission/07_methodology.md directly into the "Methodology Write-up"
+field. It is written specifically for Category 3 (Event Mini Game) and covers:
+  - booth constraints (one action, <60-90s sessions, no queue stalling)
+  - sequential inherited state + verifiable narrowing chain
+  - server-owned transactional reliability
+  - verification evidence without overclaiming human results
 
-Verify against the official category prompt before pasting.
+Cross-check: official Category 3 brief mentions Rider recommended and requires
+genuine JetBrains tool usage (see 06_jetbrains_requirement.txt).

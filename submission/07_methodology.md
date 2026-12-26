@@ -1,10 +1,13 @@
-## Methodology
+## Methodology Write-up
 
-I treated the booth as a single-writer, offline, sequential system and designed backwards from the release gates rather than from a feature list.
+Category 3 asks for a mini game that works as the main attraction at a live Cloud9 booth: fast to learn, short enough not to stall the queue, and playable by strangers who share the same screen. I designed Ninth Signal backwards from those constraints.
 
-1. **Formalize first.** `docs/02_REQUIREMENTS.md` defines 21 testable requirements with acceptance criteria, mapped to tasks and a traceability matrix (`docs/09_TRACEABILITY.csv`). Prior art was reviewed and overclaims removed (`docs/01_RESEARCH.md`).
-2. **Make correctness independently checkable.** A pure, versioned engine generates directed acyclic signal networks and validates each one with an independent BFS. Each accepted contribution is a signed-by-hash certificate whose prior/result hashes and counts can be recomputed offline from the mission seed and accepted prefix (`scripts/verify.mjs`).
-3. **Make commitment atomic.** The server owns all state in SQLite transactions with WAL and FULL synchronous writes. Unique `(mission, slot)` constraints, per-session idempotency keys, and version checks prevent double counting. Storage corruption fails closed into recovery mode, never a silent reset.
-4. **Separate concerns.** Practice and live modes use separate databases; spectator is strictly read-only; operator authentication is local and rate-limited; public responses never include the mission seed.
-5. **Verify adversarially.** Unit, property (10,000 missions x 9 prefixes), integration, operator/recovery, and adversarial live-API suites (45 tests total), plus axe-core accessibility checks, WCAG AA contrast, browser play-through, and a 12-hour simulated-load soak with zero errors (p95 1.76 ms on EC2 t4g.micro).
-6. **Report honestly.** `docs/11_IMPLEMENTATION_STATUS.md` marks each requirement PASS, PARTIAL, or NOT RUN with its remaining evidence. Human studies, screen-reader review, and JetBrains artifacts are not claimed.
+**1. One action to start, one decision to make.** Each session opens on the inherited state and a single CTA — no registration, tutorial wall, or download. The local challenge is a 4×4 directed signal network with one source and three labelled exits, traceable by sight in under a minute. Wrong answers never alter the mission; hints escalate to a guided route, and no player is ranked by speed.
+
+**2. Sequential play with durable, verifiable consequences.** Instead of resetting after each visitor, nine accepted contributions form one shared mission. Each correct exit reduces the feasible solution space by a factor of three: 19,683 → 6,561 → … → 3 → 1. A contribution certificate records canonical SHA-256 state hashes, before/after counts, and an assisted flag, so the ninth contribution unlocks a finale that *replays a proven chain* rather than an arbitrary progress bar. A read-only spectator display lets a crowd follow the collective result without seeing answers or private session details.
+
+**3. Booth-grade reliability.** All state lives in a local Node + SQLite service owned by the server, with WAL/FULL synchronous writes, transactional uniqueness on `(mission, slot)`, idempotency receipts, and version checks so double-clicks and concurrent requests cannot double count. Idle expiry and pause/resume keep the kiosk moving; corrupt data enters explicit recovery mode instead of silently resetting. Practice and live modes use separate databases.
+
+**4. Verification instead of claims.** The tool was validated with 45 automated tests — including 10,000 seeded missions × 9 prefixes, adversarial concurrency and injection tests, axe-core accessibility checks across all six screens, WCAG AA contrast, and a 12-hour simulated-load soak (73,304 requests, zero errors, p95 1.76 ms on EC2). Human onboarding and fun-comparison protocols are prepared in `docs/12_STUDY_KIT.md`, and every remaining unverified claim is logged honestly in `docs/11_IMPLEMENTATION_STATUS.md`.
+
+The result is an original, offline-first signal-routing world that turns the booth queue itself into the game's subject: each stranger's short session leaves a mathematically verifiable trace for the next, and the finale shows what the crowd built together.
