@@ -1,19 +1,21 @@
-DEVPOST: ABOUT THE PROJECT
-==========================
+DEVPOST: ABOUT THE PROJECT (PROJECT STORY)
+=========================================
 
-Paste submission/02_about_the_project.md into the "About the project" field
-(supports Markdown and LaTeX).
+Paste submission/02_about_the_project.md directly into the "About the project"
+field. It supports Markdown and LaTeX.
 
-Checklist:
-[x] What inspired you
-[x] What you learned
-[x] How you built your project
-[x] Challenges you faced
-[x] No fabricated user numbers, novelty claims or JetBrains claims
+Structure:
+  1. Inspiration
+  2. What the project does
+  3. How it was built
+  4. Verification and evidence
+  5. Challenges and honest limits
 
-Key source files to reference honestly:
-  engine.mjs, server.mjs, public/app.js, public/operator.js
-  docs/11_IMPLEMENTATION_STATUS.md, docs/14_ADVERSARIAL_AUDIT.md
-  docs/12_STUDY_KIT.md, docs/01_RESEARCH.md
+All numbers are grounded in docs/11_IMPLEMENTATION_STATUS.md:
+  - 45 automated tests
+  - 10,000 seeded missions x 9 prefixes
+  - axe-core: 0 violations on 6 surfaces
+  - 12h EC2 soak: 73,304 requests, 0 errors, p95 1.76 ms (NOT reference hardware)
+  - No human study or JetBrains usage claimed
 
 [FILL] Add one personal sentence about what you learned during the build.
