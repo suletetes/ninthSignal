@@ -1,0 +1,7 @@
+DEVPOST: METHODOLOGY WRITE-UP
+=============================
+
+Paste submission/07_methodology.md. It describes the approach and how the
+tool solves the category's problem without unverified claims.
+
+Verify against the official category prompt before pasting.

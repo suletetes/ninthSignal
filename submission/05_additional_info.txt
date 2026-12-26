@@ -1,0 +1,14 @@
+DEVPOST: ADDITIONAL INFO / UPLOAD
+=================================
+
+Do not include in the upload zip:
+  data/                            (SQLite database, password file)
+  admin_accessKeys_quran_islam.csv (AWS credentials)
+  .env
+  evidence/ exports containing a mission seed
+
+Verify the official rules before filling:
+  Category name, new-vs-existing cut-off date, residency eligibility.
+  Rules URL consulted 20 Dec 2026: https://cloud9.devpost.com/rules
+
+[FILL] Submitter type, country, category, new/pre-existing answer.

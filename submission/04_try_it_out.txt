@@ -1,0 +1,12 @@
+DEVPOST: TRY IT OUT / DEMO LINKS
+================================
+
+[FILL] Public GitHub URL (must be public + LICENSE file at root)
+[FILL] Demo URL or judge-accessible build link
+
+Current repo: https://github.com/suletetes/ninthSignal (PRIVATE as of 26 Dec 2026)
+Action needed: add LICENSE, make repo public (or create a public mirror),
+then paste the final URL above.
+
+Testing instructions are drafted in 04_try_it_out.md. Verify them on the
+actual demo build before submitting.

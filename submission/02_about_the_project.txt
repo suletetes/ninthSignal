@@ -1,0 +1,19 @@
+DEVPOST: ABOUT THE PROJECT
+==========================
+
+Paste submission/02_about_the_project.md into the "About the project" field
+(supports Markdown and LaTeX).
+
+Checklist:
+[x] What inspired you
+[x] What you learned
+[x] How you built your project
+[x] Challenges you faced
+[x] No fabricated user numbers, novelty claims or JetBrains claims
+
+Key source files to reference honestly:
+  engine.mjs, server.mjs, public/app.js, public/operator.js
+  docs/11_IMPLEMENTATION_STATUS.md, docs/14_ADVERSARIAL_AUDIT.md
+  docs/12_STUDY_KIT.md, docs/01_RESEARCH.md
+
+[FILL] Add one personal sentence about what you learned during the build.
