@@ -47,7 +47,7 @@ Password login (rate-limited), live status, analytics and reconciliation. Action
 | `tests/` | Unit, property and integration suites |
 | `scripts/` | Contrast audit, full property run, offline certificate verifier |
 
-API: `GET /api/state`, `/api/spectator`; `POST /api/session`, `/api/answer`, `/api/hint`, `/api/heartbeat`, `/api/quit`, `/api/finale/ack`; operator routes under `/api/operator/`. All mutations require same-origin + CSRF; payloads are capped at 16KB; SQL is parameterized; errors are stable codes without stack traces. Split architecture diagrams and a high-resolution composite board live in `docs/diagrams/` (regenerate with `python scripts/generate_diagrams.py`).
+API: `GET /api/state`, `/api/spectator`; `POST /api/session`, `/api/answer`, `/api/hint`, `/api/heartbeat`, `/api/quit`, `/api/finale/ack`; operator routes under `/api/operator/`. All mutations require same-origin + CSRF; payloads are capped at 16KB; SQL is parameterized; errors are stable codes without stack traces. Hand-authored, icon-driven SVG architecture diagrams and a high-resolution thumbnail live in `docs/diagrams/` (regenerate with `python scripts/draw_svg.py`).
 
 ## Certificates
 
