@@ -96,6 +96,13 @@ test('validateGraph rejects malformed graphs', () => {
   if (reachable(two).length > 1) assert.throws(() => validateGraph(two));
 });
 
+test('validateGraph rejects an edge with an out-of-range destination', () => {
+  const good = puzzle('validate', 0).graph;
+  const g = structuredClone(good);
+  g.edges.push([g.source, 16]);
+  assert.throws(() => validateGraph(g), /edge node out of range/);
+});
+
 test('certificate carries counts, hashes and verifies independently', () => {
   const mission = {id: 'mission-1', seed: 'seed-1', symbols: []};
   const certs = [];

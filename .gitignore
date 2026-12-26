@@ -4,3 +4,4 @@ node_modules/
 admin_accessKeys*
 *.pem
 *.key
+.idea/
