@@ -1,14 +1,32 @@
-DEVPOST: ADDITIONAL INFO / UPLOAD
-=================================
+DEVPOST: ADDITIONAL INFO — QUICK ANSWER SHEET
+============================================
 
-Do not include in the upload zip:
-  data/                            (SQLite database, password file)
-  admin_accessKeys_quran_islam.csv (AWS credentials)
-  .env
-  evidence/ exports containing a mission seed
+Submitter Type:            [FILL: Individual / Student / Team]
+Organization Name:         N/A
+Country of Residence:      [FILL]
+Canada province:           N/A
+Category:                  [FILL: confirm exact name from official rules]
+New or pre-existing:       [FILL]
+Pre-existing explanation:  [FILL if pre-existing, else N/A]
+Public repo URL:           [FILL: make suletetes/ninthSignal public + add LICENSE]
+Demo URL:                  [FILL]
+Upload file:               zip of release (exclude data/, AWS CSV, secrets)
+JetBrains tools used:      None yet
+Junie used:                No
+Air used:                  No
+Bonus prize:               [FILL: No, or Yes + real showcase URL]
+AI tools:                  [FILL: honest list]
+Skills learned:            [FILL: personal reflection]
+Use JetBrains again:       [FILL: personal answer]
 
-Verify the official rules before filling:
-  Category name, new-vs-existing cut-off date, residency eligibility.
-  Rules URL consulted 20 Dec 2026: https://cloud9.devpost.com/rules
+Testing instructions (paste-ready):
+  Run `npm start` on Node 22.13+ and open http://127.0.0.1:4173.
+  No account, internet, or credentials needed. Complete nine contributions
+  to see the finale. /spectator is read-only. /operator needs a local
+  password printed at first launch (judges do not need it).
 
-[FILL] Submitter type, country, category, new/pre-existing answer.
+BLOCKERS before submitting:
+  [ ] Public repo + open-source LICENSE visible in About
+  [ ] Working demo / judge-accessible build
+  [ ] Genuine JetBrains/Junie evidence OR honest "No" answers
+  [ ] Demo video (per docs/08_SUBMISSION.md)
