@@ -1,8 +1,10 @@
-DEVPOST: AI TOOLS & SKILLS
-==========================
+Which AI tools have you leveraged while working on this project? (paste-ready)
 
-Answer in your own voice. Do not invent JetBrains/Junie/Air usage here;
-only list them if section 06 has genuine dated evidence.
+A general-purpose AI coding assistant (OpenCode, Claude-family agent) was used throughout development for architecture and specification design, implementing the deterministic puzzle engine and certificate verifier, the Node/SQLite server and operator controls, the accessible kiosk UI, automated test suites (unit, property, integration and adversarial live-API), accessibility and contrast audits, and evidence documentation. AWS CLI was used to run a 12-hour simulated-load soak on EC2 with results archived in S3.
 
-[FILL] Personal reflection on skills developed.
-[FILL] Likelihood of using JetBrains tools again + why.
+No JetBrains Junie or JetBrains Air was used yet. [FILL: add any other AI tools you personally used, with dates]
+
+---
+Personal reflections (fill in your own voice):
+[FILL] How much did this hackathon help you develop new skills or knowledge?
+[FILL] How likely are you to use JetBrains tools again, at work or in your personal projects?
