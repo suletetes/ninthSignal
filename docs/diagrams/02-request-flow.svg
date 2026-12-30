@@ -1,198 +1,41 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 780" width="1440" height="780" role="img" aria-label="Contribution Request Flow">
-  <defs>
-    <radialGradient id="glow" cx="18%" cy="18%" r="70%">
-      <stop offset="0%" stop-color="#132C36"/><stop offset="100%" stop-color="#080E17"/>
-    </radialGradient>
-    <linearGradient id="bar" x1="0" x2="1"><stop offset="0%" stop-color="#65EFD2"/><stop offset="100%" stop-color="#55D9F4"/></linearGradient>
-    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-      <path d="M40 0H0V40" fill="none" stroke="#293B4B" stroke-opacity=".28" stroke-width="1"/>
-    </pattern>
-    <marker id="arrow-65EFD2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0 1L9 5L0 9z" fill="#65EFD2"/></marker>
-<marker id="arrow-55D9F4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0 1L9 5L0 9z" fill="#55D9F4"/></marker>
-<marker id="arrow-F4C77B" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0 1L9 5L0 9z" fill="#F4C77B"/></marker>
-<marker id="arrow-FF9C9C" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0 1L9 5L0 9z" fill="#FF9C9C"/></marker>
-  </defs>
-  <rect width="1440" height="780" fill="url(#glow)"/>
-  <rect width="1440" height="780" fill="url(#grid)"/>
-  <rect x="0" y="0" width="1440" height="4" fill="url(#bar)"/>
-  <text x="48" y="56" fill="#65EFD2" font-family="Consolas,SFMono-Regular,Menlo,monospace" font-size="12" letter-spacing="2.5">02 / ONE ACCEPTED CLUE, END TO END</text>
-  <text x="48" y="96" fill="#F0F6F8" font-family="Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="30" font-weight="700">Contribution Request Flow</text>
-  <line x1="48" y1="118" x2="1392" y2="118" stroke="#293B4B" stroke-width="1.2"/>
-  
-    <g class="zone">
-      <rect x="40" y="150" width="320" height="560" rx="18" fill="#101B28" fill-opacity=".55" stroke="#65EFD2" stroke-width="1.3" stroke-dasharray="6 5"/>
-      <text x="58" y="176" fill="#65EFD2" font-family="Consolas,SFMono-Regular,Menlo,monospace" font-size="11" letter-spacing="1.5">BROWSER  ·  NO AUTHORITY</text>
-    </g>
-
-    <g class="zone">
-      <rect x="395" y="150" width="735" height="560" rx="18" fill="#101B28" fill-opacity=".55" stroke="#55D9F4" stroke-width="1.3" stroke-dasharray="6 5"/>
-      <text x="413" y="176" fill="#55D9F4" font-family="Consolas,SFMono-Regular,Menlo,monospace" font-size="11" letter-spacing="1.5">SERVER  ·  OWNS ANSWERS, CLOCKS, STATE</text>
-    </g>
-
-    <g class="zone">
-      <rect x="1165" y="150" width="235" height="560" rx="18" fill="#101B28" fill-opacity=".55" stroke="#FF9C9C" stroke-width="1.3" stroke-dasharray="6 5"/>
-      <text x="1183" y="176" fill="#FF9C9C" font-family="Consolas,SFMono-Regular,Menlo,monospace" font-size="11" letter-spacing="1.5">FAILURE PATHS</text>
-    </g>
-
-    <g class="node">
-      <rect x="70" y="225" width="260" height="105" rx="14" fill="#142331" stroke="#65EFD2" stroke-opacity=".78" stroke-width="1.6"/>
-      <rect x="70" y="225" width="4" height="105" rx="2" fill="#65EFD2"/>
-      <g transform="translate(80,247.5)">
-          <g stroke="#65EFD2" stroke-width="2" fill="none" stroke-linecap="round">
-            <path d="M8 12h10M18 12v10M28 12h10M18 22h10M28 22v10M8 32h10M18 32v8M28 32h10"/>
-            <path d="M14 9l4 3-4 3M18 18l3 4-3 4M34 19l4 3-4 3M24 28l4 3-4 3" stroke-width="1.6"/>
-          </g><g fill="#65EFD2">
-            <circle cx="8" cy="12" r="3"/><circle cx="18" cy="12" r="2.5"/><circle cx="28" cy="12" r="2.5"/><circle cx="38" cy="12" r="3"/>
-            <circle cx="18" cy="22" r="2.5"/><circle cx="28" cy="22" r="2.5"/><circle cx="8" cy="32" r="3"/><circle cx="18" cy="32" r="2.5"/>
-            <circle cx="28" cy="32" r="2.5"/><circle cx="38" cy="32" r="3"/><circle cx="18" cy="40" r="2.5"/></g></g>
-      <text x="140" y="267.5" fill="#F0F6F8" font-family="Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="15" font-weight="600">Attract + graph</text>
-      <text x="140" y="287.5" fill="#A0B2C3" font-family="Consolas,SFMono-Regular,Menlo,monospace" font-size="11">inherited state</text>
-    </g>
-
-    <g class="node">
-      <rect x="70" y="445" width="260" height="105" rx="14" fill="#142331" stroke="#65EFD2" stroke-opacity=".78" stroke-width="1.6"/>
-      <rect x="70" y="445" width="4" height="105" rx="2" fill="#65EFD2"/>
-      <g transform="translate(80,467.5)">
-          <path d="M11 6h20l7 7v27a2 2 0 0 1-2 2H11a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2Z" fill="#0B1823" stroke="#65EFD2" stroke-width="2"/>
-          <path d="M31 6v7h7" fill="none" stroke="#65EFD2" stroke-width="2"/>
-          <path d="M15 20h4v3h-4zM23 20h4v3h-4zM15 26h4v3h-4zM23 26h4v3h-4zM15 32h12" stroke="#65EFD2" stroke-width="1.8" fill="none"/>
-          <circle cx="35" cy="34" r="4" fill="#65EFD2" opacity=".2" stroke="#65EFD2" stroke-width="1.6"/>
-          <path d="M33 34l1.5 1.5L37 32" fill="none" stroke="#65EFD2" stroke-width="1.6"/></g>
-      <text x="140" y="487.5" fill="#F0F6F8" font-family="Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="15" font-weight="600">Choice + key</text>
-      <text x="140" y="507.5" fill="#A0B2C3" font-family="Consolas,SFMono-Regular,Menlo,monospace" font-size="11">idempotency UUID</text>
-    </g>
-
-    <g class="node">
-      <rect x="430" y="190" width="215" height="100" rx="14" fill="#142331" stroke="#55D9F4" stroke-opacity=".78" stroke-width="1.6"/>
-      <rect x="430" y="190" width="4" height="100" rx="2" fill="#55D9F4"/>
-      <g transform="translate(440,210.0)">
-          <path d="M24 5l15 6v12c0 10-6.5 16-15 20-8.5-4-15-10-15-20V11l15-6Z" fill="#0B1823" stroke="#55D9F4" stroke-width="2"/>
-          <rect x="17" y="22" width="14" height="11" rx="2" fill="none" stroke="#55D9F4" stroke-width="2"/>
-          <path d="M20 22v-4a4 4 0 0 1 8 0v4" fill="none" stroke="#55D9F4" stroke-width="2"/></g>
-      <text x="500" y="230.0" fill="#F0F6F8" font-family="Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="15" font-weight="600">Validate</text>
-      <text x="500" y="250.0" fill="#A0B2C3" font-family="Consolas,SFMono-Regular,Menlo,monospace" font-size="11">session · version · key</text>
-    </g>
-
-    <g class="node">
-      <rect x="430" y="385" width="215" height="100" rx="14" fill="#142331" stroke="#55D9F4" stroke-opacity=".78" stroke-width="1.6"/>
-      <rect x="430" y="385" width="4" height="100" rx="2" fill="#55D9F4"/>
-      <g transform="translate(440,405.0)">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 780"
+ width="1440" height="780" role="img" aria-labelledby="title desc">
+<title id="title">Contribution request flow</title>
+<desc id="desc">One accepted answer fills one slot, even when a browser retries the request. The server commits the transaction before returning success. A unique mission and slot pair prevents duplicate contributions.</desc>
+<defs>
+ <radialGradient id="sky" cx="12%" cy="0%" r="95%">
+  <stop stop-color="#113039"/><stop offset="1" stop-color="#080E17"/>
+ </radialGradient>
+</defs>
+<rect width="1440" height="780" fill="url(#sky)"/>
+<path d="M52 48l15-15 15 15-15 15Z M61 48l6-6 6 6-6 6Z" stroke="#65EFD2" stroke-width="3" fill="none"/>
+<text x="98" y="55" text-anchor="start" fill="#F0F6F8" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700">NINTH SIGNAL</text>
+<text x="277" y="55" text-anchor="start" fill="#A0B2C3" font-family="Consolas, monospace" font-size="18" font-weight="400">/   ARCHITECTURE</text>
+<text x="1068" y="55" text-anchor="start" fill="#65EFD2" font-family="Consolas, monospace" font-size="19" font-weight="700">02 / 04</text>
+<circle cx="1200" cy="48" r="5" fill="#65EFD2"/><circle cx="1222" cy="48" r="5" fill="#65EFD2"/><circle cx="1244" cy="48" r="5" fill="#293B4B"/><circle cx="1266" cy="48" r="5" fill="#293B4B"/><circle cx="1288" cy="48" r="5" fill="#293B4B"/><circle cx="1310" cy="48" r="5" fill="#293B4B"/><circle cx="1332" cy="48" r="5" fill="#293B4B"/><circle cx="1354" cy="48" r="5" fill="#293B4B"/><circle cx="1376" cy="48" r="5" fill="#293B4B"/>
+<text x="52" y="124" text-anchor="start" fill="#F0F6F8" font-family="Segoe UI, Arial, sans-serif" font-size="50" font-weight="700">Contribution request flow</text>
+<text x="54" y="165" text-anchor="start" fill="#BED0DC" font-family="Segoe UI, Arial, sans-serif" font-size="23" font-weight="400">One accepted answer fills one slot, even when a browser retries the request.</text>
+<text x="54" y="222" text-anchor="start" fill="#65EFD2" font-family="Consolas, monospace" font-size="18" font-weight="700">POST /api/answer</text><text x="404" y="222" text-anchor="start" fill="#A0B2C3" font-family="Consolas, monospace" font-size="18" font-weight="700">SQLITE   /   BEGIN IMMEDIATE</text><rect x="54" y="238" width="282" height="237" rx="16" fill="#101B28" stroke="#293B4B" stroke-width="1.5"/><rect x="74" y="259" width="54" height="54" rx="13" fill="#080E17" stroke="#293B4B" stroke-width="1.5"/><g transform="translate(77 262)">
+          <rect x="5" y="8" width="38" height="31" rx="4" fill="#0B1823" stroke="#65EFD2" stroke-width="2"/>
+          <path d="M5 16h38" stroke="#65EFD2" stroke-width="1.8"/>
+          <circle cx="11" cy="12" r="1.6" fill="#65EFD2"/><circle cx="16" cy="12" r="1.6" fill="#65EFD2" opacity=".6"/>
+          <path d="M14 24h20M14 30h13" stroke="#65EFD2" stroke-width="2" stroke-linecap="round" opacity=".85"/></g><text x="312" y="295" text-anchor="end" fill="#65EFD2" font-family="Consolas, monospace" font-size="24" font-weight="700">01</text><text x="74" y="358" text-anchor="start" fill="#F0F6F8" font-family="Segoe UI, Arial, sans-serif" font-size="26" font-weight="700">Submit an exit</text><text x="74" y="401" text-anchor="start" fill="#C2D3DE" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="400">Send the choice, session,</text><text x="74" y="431" text-anchor="start" fill="#C2D3DE" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="400">version and retry key.</text><rect x="404" y="238" width="282" height="237" rx="16" fill="#101B28" stroke="#293B4B" stroke-width="1.5"/><rect x="424" y="259" width="54" height="54" rx="13" fill="#080E17" stroke="#293B4B" stroke-width="1.5"/><g transform="translate(427 262)">
+          <path d="M24 5l15 6v12c0 10-6.5 16-15 20-8.5-4-15-10-15-20V11l15-6Z" fill="#0B1823" stroke="#F4C77B" stroke-width="2"/>
+          <rect x="17" y="22" width="14" height="11" rx="2" fill="none" stroke="#F4C77B" stroke-width="2"/>
+          <path d="M20 22v-4a4 4 0 0 1 8 0v4" fill="none" stroke="#F4C77B" stroke-width="2"/></g><text x="662" y="295" text-anchor="end" fill="#F4C77B" font-family="Consolas, monospace" font-size="24" font-weight="700">02</text><text x="424" y="358" text-anchor="start" fill="#F0F6F8" font-family="Segoe UI, Arial, sans-serif" font-size="26" font-weight="700">Check the request</text><text x="424" y="401" text-anchor="start" fill="#C2D3DE" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="400">Look up prior receipts.</text><text x="424" y="431" text-anchor="start" fill="#C2D3DE" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="400">Check session and slot.</text><path d="M344 356H383" stroke="#65EFD2" stroke-width="3" /><path d="M396 356l-14 -7v14Z" fill="#65EFD2"/><rect x="754" y="238" width="282" height="237" rx="16" fill="#101B28" stroke="#293B4B" stroke-width="1.5"/><rect x="774" y="259" width="54" height="54" rx="13" fill="#080E17" stroke="#293B4B" stroke-width="1.5"/><g transform="translate(777 262)">
           <g stroke="#55D9F4" stroke-width="2" fill="none" stroke-linecap="round">
             <path d="M8 12h10M18 12v10M28 12h10M18 22h10M28 22v10M8 32h10M18 32v8M28 32h10"/>
             <path d="M14 9l4 3-4 3M18 18l3 4-3 4M34 19l4 3-4 3M24 28l4 3-4 3" stroke-width="1.6"/>
           </g><g fill="#55D9F4">
             <circle cx="8" cy="12" r="3"/><circle cx="18" cy="12" r="2.5"/><circle cx="28" cy="12" r="2.5"/><circle cx="38" cy="12" r="3"/>
             <circle cx="18" cy="22" r="2.5"/><circle cx="28" cy="22" r="2.5"/><circle cx="8" cy="32" r="3"/><circle cx="18" cy="32" r="2.5"/>
-            <circle cx="28" cy="32" r="2.5"/><circle cx="38" cy="32" r="3"/><circle cx="18" cy="40" r="2.5"/></g></g>
-      <text x="500" y="425.0" fill="#F0F6F8" font-family="Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="15" font-weight="600">Pure engine</text>
-      <text x="500" y="445.0" fill="#A0B2C3" font-family="Consolas,SFMono-Regular,Menlo,monospace" font-size="11">puzzle(seed, slot)</text>
-    </g>
-
-    <g class="node">
-      <rect x="710" y="190" width="235" height="100" rx="14" fill="#142331" stroke="#55D9F4" stroke-opacity=".78" stroke-width="1.6"/>
-      <rect x="710" y="190" width="4" height="100" rx="2" fill="#55D9F4"/>
-      <g transform="translate(720,210.0)">
-          <rect x="7" y="7" width="34" height="12" rx="3" fill="#0B1823" stroke="#55D9F4" stroke-width="2"/>
-          <rect x="7" y="22" width="34" height="12" rx="3" fill="#0B1823" stroke="#55D9F4" stroke-width="2"/>
-          <rect x="7" y="37" width="34" height="5" rx="2" fill="#0B1823" stroke="#55D9F4" stroke-width="1.6"/>
-          <circle cx="13" cy="13" r="1.8" fill="#55D9F4"/><circle cx="13" cy="28" r="1.8" fill="#55D9F4"/>
-          <path d="M20 13h16M20 28h16" stroke="#55D9F4" stroke-width="1.8" opacity=".7"/></g>
-      <text x="780" y="230.0" fill="#F0F6F8" font-family="Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="15" font-weight="600">BEGIN IMMEDIATE</text>
-      <text x="780" y="250.0" fill="#A0B2C3" font-family="Consolas,SFMono-Regular,Menlo,monospace" font-size="11">unique(mission,slot)</text>
-    </g>
-
-    <g class="node">
-      <rect x="710" y="385" width="235" height="100" rx="14" fill="#142331" stroke="#65EFD2" stroke-opacity=".78" stroke-width="1.6"/>
-      <rect x="710" y="385" width="4" height="100" rx="2" fill="#65EFD2"/>
-      <g transform="translate(720,405.0)">
+            <circle cx="28" cy="32" r="2.5"/><circle cx="38" cy="32" r="3"/><circle cx="18" cy="40" r="2.5"/></g></g><text x="1012" y="295" text-anchor="end" fill="#55D9F4" font-family="Consolas, monospace" font-size="24" font-weight="700">03</text><text x="774" y="358" text-anchor="start" fill="#F0F6F8" font-family="Segoe UI, Arial, sans-serif" font-size="26" font-weight="700">Solve the puzzle</text><text x="774" y="401" text-anchor="start" fill="#C2D3DE" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="400">Rebuild from the seed.</text><text x="774" y="431" text-anchor="start" fill="#C2D3DE" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="400">Compare the live exit.</text><path d="M694 356H733" stroke="#65EFD2" stroke-width="3" /><path d="M746 356l-14 -7v14Z" fill="#65EFD2"/><rect x="1104" y="238" width="282" height="237" rx="16" fill="#101B28" stroke="#293B4B" stroke-width="1.5"/><rect x="1124" y="259" width="54" height="54" rx="13" fill="#080E17" stroke="#293B4B" stroke-width="1.5"/><g transform="translate(1127 262)">
           <path d="M11 6h20l7 7v27a2 2 0 0 1-2 2H11a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2Z" fill="#0B1823" stroke="#65EFD2" stroke-width="2"/>
           <path d="M31 6v7h7" fill="none" stroke="#65EFD2" stroke-width="2"/>
           <path d="M15 20h4v3h-4zM23 20h4v3h-4zM15 26h4v3h-4zM23 26h4v3h-4zM15 32h12" stroke="#65EFD2" stroke-width="1.8" fill="none"/>
           <circle cx="35" cy="34" r="4" fill="#65EFD2" opacity=".2" stroke="#65EFD2" stroke-width="1.6"/>
-          <path d="M33 34l1.5 1.5L37 32" fill="none" stroke="#65EFD2" stroke-width="1.6"/></g>
-      <text x="780" y="425.0" fill="#F0F6F8" font-family="Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="15" font-weight="600">Certificate</text>
-      <text x="780" y="445.0" fill="#A0B2C3" font-family="Consolas,SFMono-Regular,Menlo,monospace" font-size="11">SHA-256 prior/result</text>
-    </g>
-
-    <g class="node">
-      <rect x="710" y="565" width="235" height="100" rx="14" fill="#142331" stroke="#55D9F4" stroke-opacity=".78" stroke-width="1.6"/>
-      <rect x="710" y="565" width="4" height="100" rx="2" fill="#55D9F4"/>
-      <g transform="translate(720,585.0)">
-          <ellipse cx="24" cy="11" rx="15" ry="5.5" fill="#0B1823" stroke="#55D9F4" stroke-width="2"/>
-          <path d="M9 11v26c0 3 6.7 5.5 15 5.5s15-2.5 15-5.5V11" fill="#0B1823" stroke="#55D9F4" stroke-width="2"/>
-          <path d="M9 18c0 3 6.7 5.5 15 5.5s15-2.5 15-5.5M9 26c0 3 6.7 5.5 15 5.5s15-2.5 15-5.5" fill="none" stroke="#55D9F4" stroke-width="1.6" opacity=".7"/></g>
-      <text x="780" y="605.0" fill="#F0F6F8" font-family="Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="15" font-weight="600">Receipts</text>
-      <text x="780" y="625.0" fill="#A0B2C3" font-family="Consolas,SFMono-Regular,Menlo,monospace" font-size="11">duplicate replays</text>
-    </g>
-
-    <g class="node">
-      <rect x="1190" y="245" width="185" height="100" rx="14" fill="#142331" stroke="#F4C77B" stroke-opacity=".78" stroke-width="1.6"/>
-      <rect x="1190" y="245" width="4" height="100" rx="2" fill="#F4C77B"/>
-      <g transform="translate(1200,265.0)">
-          <circle cx="24" cy="24" r="17" fill="#0B1823" stroke="#F4C77B" stroke-width="2"/>
-          <path d="M24 13v11l8 5" fill="none" stroke="#F4C77B" stroke-width="2.4" stroke-linecap="round"/></g>
-      <text x="1260" y="285.0" fill="#F0F6F8" font-family="Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="15" font-weight="600">Wrong answer</text>
-      <text x="1260" y="305.0" fill="#A0B2C3" font-family="Consolas,SFMono-Regular,Menlo,monospace" font-size="11">hint → guided</text>
-    </g>
-
-    <g class="node">
-      <rect x="1190" y="475" width="185" height="100" rx="14" fill="#142331" stroke="#FF9C9C" stroke-opacity=".78" stroke-width="1.6"/>
-      <rect x="1190" y="475" width="4" height="100" rx="2" fill="#FF9C9C"/>
-      <g transform="translate(1200,495.0)">
-          <path d="M24 6L44 40H4L24 6Z" fill="#0B1823" stroke="#FF9C9C" stroke-width="2" stroke-linejoin="round"/>
-          <path d="M24 18v11M24 34v1.5" stroke="#FF9C9C" stroke-width="3" stroke-linecap="round"/></g>
-      <text x="1260" y="515.0" fill="#F0F6F8" font-family="Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="15" font-weight="600">Stale / expired</text>
-      <text x="1260" y="535.0" fill="#A0B2C3" font-family="Consolas,SFMono-Regular,Menlo,monospace" font-size="11">409 / 410</text>
-    </g>
-
-    <g class="edge">
-      <path d="M330 277 H420" fill="none" stroke="#65EFD2" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-65EFD2)"/>
-      <rect x="235.5" y="191.0" width="109.0" height="20" rx="6" fill="#080E17" fill-opacity=".96" stroke="#65EFD2" stroke-opacity=".35" stroke-width="1"/><text x="290.0" y="205.0" fill="#65EFD2" font-family="Consolas,SFMono-Regular,Menlo,monospace" font-size="11" text-anchor="middle">POST /session</text>
-    </g>
-
-    <g class="edge">
-      <path d="M330 497 C370 497 385 240 420 240" fill="none" stroke="#65EFD2" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-65EFD2)"/>
-      <rect x="234.0" y="351.0" width="102.0" height="20" rx="6" fill="#080E17" fill-opacity=".96" stroke="#65EFD2" stroke-opacity=".35" stroke-width="1"/><text x="285.0" y="365.0" fill="#65EFD2" font-family="Consolas,SFMono-Regular,Menlo,monospace" font-size="11" text-anchor="middle">POST /answer</text>
-    </g>
-
-    <g class="edge">
-      <path d="M645 240 H700" fill="none" stroke="#55D9F4" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-55D9F4)"/>
-      
-    </g>
-
-    <g class="edge">
-      <path d="M535 290 V375" fill="none" stroke="#55D9F4" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-55D9F4)"/>
-      
-    </g>
-
-    <g class="edge">
-      <path d="M645 435 H700" fill="none" stroke="#55D9F4" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-55D9F4)"/>
-      <rect x="645.5" y="406.0" width="53.0" height="20" rx="6" fill="#080E17" fill-opacity=".96" stroke="#55D9F4" stroke-opacity=".35" stroke-width="1"/><text x="672.0" y="420.0" fill="#55D9F4" font-family="Consolas,SFMono-Regular,Menlo,monospace" font-size="11" text-anchor="middle">trace</text>
-    </g>
-
-    <g class="edge">
-      <path d="M825 290 V375" fill="none" stroke="#65EFD2" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-65EFD2)"/>
-      <rect x="841.5" y="321.0" width="67.0" height="20" rx="6" fill="#080E17" fill-opacity=".96" stroke="#65EFD2" stroke-opacity=".35" stroke-width="1"/><text x="875.0" y="335.0" fill="#65EFD2" font-family="Consolas,SFMono-Regular,Menlo,monospace" font-size="11" text-anchor="middle">correct</text>
-    </g>
-
-    <g class="edge">
-      <path d="M825 485 V555" fill="none" stroke="#55D9F4" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#arrow-55D9F4)"/>
-      <rect x="848.5" y="511.0" width="53.0" height="20" rx="6" fill="#080E17" fill-opacity=".96" stroke="#55D9F4" stroke-opacity=".35" stroke-width="1"/><text x="875.0" y="525.0" fill="#55D9F4" font-family="Consolas,SFMono-Regular,Menlo,monospace" font-size="11" text-anchor="middle">store</text>
-    </g>
-
-    <g class="edge">
-      <path d="M645 205 C800 150 1030 150 1180 270" fill="none" stroke="#F4C77B" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#arrow-F4C77B)"/>
-      <rect x="973.5" y="136.0" width="53.0" height="20" rx="6" fill="#080E17" fill-opacity=".96" stroke="#F4C77B" stroke-opacity=".35" stroke-width="1"/><text x="1000.0" y="150.0" fill="#F4C77B" font-family="Consolas,SFMono-Regular,Menlo,monospace" font-size="11" text-anchor="middle">wrong</text>
-    </g>
-
-    <g class="edge">
-      <path d="M945 290 C1050 675 1100 675 1180 530" fill="none" stroke="#FF9C9C" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#arrow-FF9C9C)"/>
-      <rect x="1003.0" y="661.0" width="74.0" height="20" rx="6" fill="#080E17" fill-opacity=".96" stroke="#FF9C9C" stroke-opacity=".35" stroke-width="1"/><text x="1040.0" y="675.0" fill="#FF9C9C" font-family="Consolas,SFMono-Regular,Menlo,monospace" font-size="11" text-anchor="middle">conflict</text>
-    </g>
-  <line x1="48" y1="722" x2="1392" y2="722" stroke="#293B4B" stroke-width="1"/>
-  <text x="48" y="752" fill="#A0B2C3" font-family="Consolas,SFMono-Regular,Menlo,monospace" font-size="11" letter-spacing="1">NINTH SIGNAL  ·  OFFLINE KIOSK ARCHITECTURE  ·  19,683 → 1</text>
+          <path d="M33 34l1.5 1.5L37 32" fill="none" stroke="#65EFD2" stroke-width="1.6"/></g><text x="1362" y="295" text-anchor="end" fill="#65EFD2" font-family="Consolas, monospace" font-size="24" font-weight="700">04</text><text x="1124" y="358" text-anchor="start" fill="#F0F6F8" font-family="Segoe UI, Arial, sans-serif" font-size="26" font-weight="700">Commit the clue</text><text x="1124" y="401" text-anchor="start" fill="#C2D3DE" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="400">Save the certificate,</text><text x="1124" y="431" text-anchor="start" fill="#C2D3DE" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="400">receipt and new state.</text><path d="M1044 356H1083" stroke="#65EFD2" stroke-width="3" /><path d="M1096 356l-14 -7v14Z" fill="#65EFD2"/><path d="M54 542h428" stroke="#293B4B" stroke-width="2"/><path d="M54 542h48" stroke="#55D9F4" stroke-width="4"/><text x="54" y="581" text-anchor="start" fill="#55D9F4" font-family="Segoe UI, Arial, sans-serif" font-size="23" font-weight="700">Matching retry</text><text x="54" y="619" text-anchor="start" fill="#F0F6F8" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="400">Return the saved receipt for the same</text><text x="54" y="648" text-anchor="start" fill="#F0F6F8" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="400">key, session and choice.</text><path d="M506 542h428" stroke="#293B4B" stroke-width="2"/><path d="M506 542h48" stroke="#F4C77B" stroke-width="4"/><text x="506" y="581" text-anchor="start" fill="#F4C77B" font-family="Segoe UI, Arial, sans-serif" font-size="23" font-weight="700">Wrong exit</text><text x="506" y="619" text-anchor="start" fill="#F0F6F8" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="400">Keep the slot open. The player can</text><text x="506" y="648" text-anchor="start" fill="#F0F6F8" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="400">request a hint and try again.</text><path d="M958 542h428" stroke="#293B4B" stroke-width="2"/><path d="M958 542h48" stroke="#FF9C9C" stroke-width="4"/><text x="958" y="581" text-anchor="start" fill="#FF9C9C" font-family="Segoe UI, Arial, sans-serif" font-size="23" font-weight="700">Stale or expired</text><text x="958" y="619" text-anchor="start" fill="#F0F6F8" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="400">A stale version returns HTTP 409.</text><text x="958" y="648" text-anchor="start" fill="#F0F6F8" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="400">An expired session returns HTTP 410.</text>
+<path d="M54 697H1386" stroke="#293B4B" stroke-width="2"/>
+<circle cx="65" cy="737" r="6" fill="#65EFD2"/>
+<text x="88" y="744" text-anchor="start" fill="#C8D9E2" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="400">The server commits the transaction before returning success. A unique mission and slot pair prevents duplicate contributions.</text>
 </svg>

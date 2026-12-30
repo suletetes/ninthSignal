@@ -1,39 +1,41 @@
-# Architecture diagrams & artwork
+# Ninth Signal architecture
 
-Hand-authored SVG diagrams with custom vector icons in the signal-laboratory palette — no generic boxes, no external assets, no font-glyph dependencies (symbols △ ○ □ are drawn as vector paths).
+Follow a signal from the kiosk to the saved mission, then see how an operator can recover it. Select any preview to open the scalable SVG.
 
-Regenerate every SVG and high-DPI PNG:
+## 01 / System context
 
-```bash
-python scripts/draw_svg.py
-```
+The player, spectator and operator use the same local server. Solid arrows show requests or outputs. Dashed arrows show spectator polling.
 
-Requires `diagrams`-free pure Python + `cairosvg` + `pillow`. On Windows, Graphviz's `bin` directory is added to `PATH` automatically so `cairo-2.dll` resolves.
+[![Three browser views connect to a Node.js server that manages SQLite, backups and JSON exports.](01-system-context.png)](01-system-context.svg)
 
-## Split views
+## 02 / Contribution request flow
 
-| Diagram | What it shows |
-|---|---|
-| [1. System Context](01-system-context.svg) | Visitors, operator, spectator, local kiosk machine, persistent state |
-| [2. Contribution Request Flow](02-request-flow.svg) | Session → pure engine → `BEGIN IMMEDIATE` → certificate → receipt, plus wrong/stale paths |
-| [3. Data & Trust Boundaries](03-data-trust.svg) | Server-only secrets, SQLite tables, public surfaces, offline verifier |
-| [4. Operations & Recovery](04-operations-recovery.svg) | Running, paused, backup, fail-closed recovery, restore, new event |
+The server checks for an existing receipt before it validates a new answer. A matching retry returns the previous result without adding a second clue.
 
-## Thumbnail / social card
+[![An answer passes through request checks, puzzle evaluation and a SQLite commit. Alternative outcomes include a retry, wrong exit or expired session.](02-request-flow.png)](02-request-flow.svg)
 
-- [thumbnail.svg](thumbnail.svg) — original vector artwork: nine-node signal lattice, CORE 07/09, 4×4 routing network, typography
-- [thumbnail.png](thumbnail.png) — **4800 × 2520 px** (4× scale) for Devpost / README
-- [thumbnail-social.png](thumbnail-social.png) — **3600 × 1890 px** (3× scale)
+## 03 / Data and trust boundaries
 
-All split-view PNGs are **4320 × 2340 px** (3× scale); the SVGs are resolution-independent.
+Read each row from left to right. Player and spectator responses omit the mission seed. The operator export contains seeds so the [offline verifier](../../scripts/verify.mjs) can reconstruct the puzzles. Keep that file private.
 
-![Ninth Signal thumbnail](thumbnail.png)
+[![Public views receive filtered snapshots. A signed-in operator can download the full mission record.](03-data-trust.png)](03-data-trust.svg)
 
-## Edge legend (consistent across all four)
+## 04 / Operations and recovery
 
-| Color | Meaning |
-|---|---|
-| `#65EFD2` | Primary synchronous request path |
-| `#55D9F4` | Polling / async / background flow |
-| `#F4C77B` | Authentication / verification / trust boundary |
-| `#FF9C9C` | Failure / recovery path |
+Pause the kiosk before a planned restore. If the database cannot load, recovery mode permits a restore directly. In either case, inspect the restored mission before resuming play.
+
+[![Create a backup, pause play, restore a validated copy and resume. The previous database remains on disk.](04-operations-recovery.png)](04-operations-recovery.svg)
+
+## Regenerate the diagrams
+
+From the repository root, run the [Python generator](../../scripts/draw_svg.py) with CairoSVG and the native Cairo library installed. On Windows the script adds Graphviz's default bin directory to the library search path.
+
+~~~sh
+python scripts/draw_svg.py --diagrams-only
+~~~
+
+Each SVG has a 1440 × 780 viewBox and a corresponding 4320 × 2340 PNG. The source uses inline vector icons and local font fallbacks. Mint marks the primary path, blue highlights secondary activity, gold identifies access or validation steps, and coral flags failures.
+
+## Social artwork
+
+Omit the flag to regenerate the artwork as well. [Vector original](thumbnail.svg) · [4800 × 2520 PNG](thumbnail.png) · [3600 × 1890 social PNG](thumbnail-social.png)

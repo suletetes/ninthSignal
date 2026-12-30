@@ -1,172 +1,44 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 780" width="1440" height="780" role="img" aria-label="System Context">
-  <defs>
-    <radialGradient id="glow" cx="18%" cy="18%" r="70%">
-      <stop offset="0%" stop-color="#132C36"/><stop offset="100%" stop-color="#080E17"/>
-    </radialGradient>
-    <linearGradient id="bar" x1="0" x2="1"><stop offset="0%" stop-color="#65EFD2"/><stop offset="100%" stop-color="#55D9F4"/></linearGradient>
-    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-      <path d="M40 0H0V40" fill="none" stroke="#293B4B" stroke-opacity=".28" stroke-width="1"/>
-    </pattern>
-    <marker id="arrow-65EFD2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0 1L9 5L0 9z" fill="#65EFD2"/></marker>
-<marker id="arrow-55D9F4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0 1L9 5L0 9z" fill="#55D9F4"/></marker>
-<marker id="arrow-F4C77B" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0 1L9 5L0 9z" fill="#F4C77B"/></marker>
-<marker id="arrow-FF9C9C" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0 1L9 5L0 9z" fill="#FF9C9C"/></marker>
-  </defs>
-  <rect width="1440" height="780" fill="url(#glow)"/>
-  <rect width="1440" height="780" fill="url(#grid)"/>
-  <rect x="0" y="0" width="1440" height="4" fill="url(#bar)"/>
-  <text x="48" y="56" fill="#65EFD2" font-family="Consolas,SFMono-Regular,Menlo,monospace" font-size="12" letter-spacing="2.5">01 / WHO TOUCHES THE KIOSK</text>
-  <text x="48" y="96" fill="#F0F6F8" font-family="Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="30" font-weight="700">System Context</text>
-  <line x1="48" y1="118" x2="1392" y2="118" stroke="#293B4B" stroke-width="1.2"/>
-  
-    <g class="zone">
-      <rect x="40" y="150" width="1360" height="565" rx="18" fill="#101B28" fill-opacity=".55" stroke="#65EFD2" stroke-width="1.3" stroke-dasharray="6 5"/>
-      <text x="58" y="176" fill="#65EFD2" font-family="Consolas,SFMono-Regular,Menlo,monospace" font-size="11" letter-spacing="1.5">LOCAL KIOSK MACHINE  ·  127.0.0.1 ONLY  ·  ZERO NETWORK REQUESTS</text>
-    </g>
-
-    <g class="zone">
-      <rect x="360" y="195" width="680" height="475" rx="18" fill="#101B28" fill-opacity=".55" stroke="#293B4B" stroke-width="1.3" stroke-dasharray="6 5"/>
-      <text x="378" y="221" fill="#293B4B" font-family="Consolas,SFMono-Regular,Menlo,monospace" font-size="11" letter-spacing="1.5">BROWSER LAYER</text>
-    </g>
-
-    <g class="zone">
-      <rect x="1060" y="195" width="295" height="475" rx="18" fill="#101B28" fill-opacity=".55" stroke="#F4C77B" stroke-width="1.3" stroke-dasharray="6 5"/>
-      <text x="1078" y="221" fill="#F4C77B" font-family="Consolas,SFMono-Regular,Menlo,monospace" font-size="11" letter-spacing="1.5">PERSISTENT STATE</text>
-    </g>
-
-    <g class="node">
-      <rect x="70" y="255" width="220" height="105" rx="14" fill="#142331" stroke="#65EFD2" stroke-opacity=".78" stroke-width="1.6"/>
-      <rect x="70" y="255" width="4" height="105" rx="2" fill="#65EFD2"/>
-      <g transform="translate(80,277.5)">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 780"
+ width="1440" height="780" role="img" aria-labelledby="title desc">
+<title id="title">System context</title>
+<desc id="desc">Three browser views share one mission on a local kiosk. Practice and live events use separate SQLite files. Players need no account or internet connection.</desc>
+<defs>
+ <radialGradient id="sky" cx="12%" cy="0%" r="95%">
+  <stop stop-color="#113039"/><stop offset="1" stop-color="#080E17"/>
+ </radialGradient>
+</defs>
+<rect width="1440" height="780" fill="url(#sky)"/>
+<path d="M52 48l15-15 15 15-15 15Z M61 48l6-6 6 6-6 6Z" stroke="#65EFD2" stroke-width="3" fill="none"/>
+<text x="98" y="55" text-anchor="start" fill="#F0F6F8" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700">NINTH SIGNAL</text>
+<text x="277" y="55" text-anchor="start" fill="#A0B2C3" font-family="Consolas, monospace" font-size="18" font-weight="400">/   ARCHITECTURE</text>
+<text x="1068" y="55" text-anchor="start" fill="#65EFD2" font-family="Consolas, monospace" font-size="19" font-weight="700">01 / 04</text>
+<circle cx="1200" cy="48" r="5" fill="#65EFD2"/><circle cx="1222" cy="48" r="5" fill="#293B4B"/><circle cx="1244" cy="48" r="5" fill="#293B4B"/><circle cx="1266" cy="48" r="5" fill="#293B4B"/><circle cx="1288" cy="48" r="5" fill="#293B4B"/><circle cx="1310" cy="48" r="5" fill="#293B4B"/><circle cx="1332" cy="48" r="5" fill="#293B4B"/><circle cx="1354" cy="48" r="5" fill="#293B4B"/><circle cx="1376" cy="48" r="5" fill="#293B4B"/>
+<text x="52" y="124" text-anchor="start" fill="#F0F6F8" font-family="Segoe UI, Arial, sans-serif" font-size="50" font-weight="700">System context</text>
+<text x="54" y="165" text-anchor="start" fill="#BED0DC" font-family="Segoe UI, Arial, sans-serif" font-size="23" font-weight="400">Three browser views share one mission on a local kiosk.</text>
+<text x="54" y="222" text-anchor="start" fill="#A0B2C3" font-family="Consolas, monospace" font-size="18" font-weight="700">BROWSER VIEWS</text><text x="566" y="222" text-anchor="start" fill="#A0B2C3" font-family="Consolas, monospace" font-size="18" font-weight="700">LOCAL PROCESS</text><text x="1040" y="222" text-anchor="start" fill="#A0B2C3" font-family="Consolas, monospace" font-size="18" font-weight="700">ON DISK</text><rect x="54" y="244" width="388" height="122" rx="16" fill="#101B28" stroke="#293B4B" stroke-width="1.5"/><rect x="74" y="278" width="54" height="54" rx="13" fill="#080E17" stroke="#293B4B" stroke-width="1.5"/><g transform="translate(77 281)">
           <circle cx="17" cy="15" r="5.5" fill="#0B1823" stroke="#65EFD2" stroke-width="2"/>
           <path d="M7 38c0-6 4.5-10 10-10s10 4 10 10" fill="#0B1823" stroke="#65EFD2" stroke-width="2"/>
           <circle cx="33" cy="17" r="4.5" fill="#0B1823" stroke="#65EFD2" stroke-width="2" opacity=".8"/>
-          <path d="M27 38c0-5 3-8 6-8s6 3 6 8" fill="#0B1823" stroke="#65EFD2" stroke-width="2" opacity=".8"/></g>
-      <text x="140" y="297.5" fill="#F0F6F8" font-family="Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="15" font-weight="600">Visitors</text>
-      <text x="140" y="317.5" fill="#A0B2C3" font-family="Consolas,SFMono-Regular,Menlo,monospace" font-size="11">9 sequential</text>
-    </g>
-
-    <g class="node">
-      <rect x="70" y="445" width="220" height="105" rx="14" fill="#142331" stroke="#F4C77B" stroke-opacity=".78" stroke-width="1.6"/>
-      <rect x="70" y="445" width="4" height="105" rx="2" fill="#F4C77B"/>
-      <g transform="translate(80,467.5)">
-          <circle cx="24" cy="15" r="7" fill="#0B1823" stroke="#F4C77B" stroke-width="2"/>
-          <path d="M9 41c0-8 6.7-13 15-13s15 5 15 13" fill="#0B1823" stroke="#F4C77B" stroke-width="2"/></g>
-      <text x="140" y="487.5" fill="#F0F6F8" font-family="Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="15" font-weight="600">Operator</text>
-      <text x="140" y="507.5" fill="#A0B2C3" font-family="Consolas,SFMono-Regular,Menlo,monospace" font-size="11">local password</text>
-    </g>
-
-    <g class="node">
-      <rect x="390" y="255" width="205" height="105" rx="14" fill="#142331" stroke="#65EFD2" stroke-opacity=".78" stroke-width="1.6"/>
-      <rect x="390" y="255" width="4" height="105" rx="2" fill="#65EFD2"/>
-      <g transform="translate(400,277.5)">
-          <rect x="5" y="8" width="38" height="31" rx="4" fill="#0B1823" stroke="#65EFD2" stroke-width="2"/>
-          <path d="M5 16h38" stroke="#65EFD2" stroke-width="1.8"/>
-          <circle cx="11" cy="12" r="1.6" fill="#65EFD2"/><circle cx="16" cy="12" r="1.6" fill="#65EFD2" opacity=".6"/>
-          <path d="M14 24h20M14 30h13" stroke="#65EFD2" stroke-width="2" stroke-linecap="round" opacity=".85"/></g>
-      <text x="460" y="297.5" fill="#F0F6F8" font-family="Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="15" font-weight="600">Kiosk UI</text>
-      <text x="460" y="317.5" fill="#A0B2C3" font-family="Consolas,SFMono-Regular,Menlo,monospace" font-size="11">public/app.js</text>
-    </g>
-
-    <g class="node">
-      <rect x="390" y="445" width="205" height="105" rx="14" fill="#142331" stroke="#F4C77B" stroke-opacity=".78" stroke-width="1.6"/>
-      <rect x="390" y="445" width="4" height="105" rx="2" fill="#F4C77B"/>
-      <g transform="translate(400,467.5)">
-          <rect x="5" y="7" width="38" height="34" rx="4" fill="#0B1823" stroke="#F4C77B" stroke-width="2"/>
-          <path d="M12 17l5 5-5 5M21 28h12" stroke="#F4C77B" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
-      <text x="460" y="487.5" fill="#F0F6F8" font-family="Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="15" font-weight="600">Operator UI</text>
-      <text x="460" y="507.5" fill="#A0B2C3" font-family="Consolas,SFMono-Regular,Menlo,monospace" font-size="11">public/operator.js</text>
-    </g>
-
-    <g class="node">
-      <rect x="640" y="355" width="205" height="115" rx="14" fill="#142331" stroke="#55D9F4" stroke-opacity=".78" stroke-width="1.6"/>
-      <rect x="640" y="355" width="4" height="115" rx="2" fill="#55D9F4"/>
-      <g transform="translate(650,382.5)">
-          <rect x="7" y="7" width="34" height="12" rx="3" fill="#0B1823" stroke="#55D9F4" stroke-width="2"/>
-          <rect x="7" y="22" width="34" height="12" rx="3" fill="#0B1823" stroke="#55D9F4" stroke-width="2"/>
-          <rect x="7" y="37" width="34" height="5" rx="2" fill="#0B1823" stroke="#55D9F4" stroke-width="1.6"/>
-          <circle cx="13" cy="13" r="1.8" fill="#55D9F4"/><circle cx="13" cy="28" r="1.8" fill="#55D9F4"/>
-          <path d="M20 13h16M20 28h16" stroke="#55D9F4" stroke-width="1.8" opacity=".7"/></g>
-      <text x="710" y="402.5" fill="#F0F6F8" font-family="Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="15" font-weight="600">Node HTTP API</text>
-      <text x="710" y="422.5" fill="#A0B2C3" font-family="Consolas,SFMono-Regular,Menlo,monospace" font-size="11">server.mjs</text>
-    </g>
-
-    <g class="node">
-      <rect x="875" y="235" width="150" height="100" rx="14" fill="#142331" stroke="#55D9F4" stroke-opacity=".78" stroke-width="1.6"/>
-      <rect x="875" y="235" width="4" height="100" rx="2" fill="#55D9F4"/>
-      <g transform="translate(885,255.0)">
+          <path d="M27 38c0-5 3-8 6-8s6 3 6 8" fill="#0B1823" stroke="#65EFD2" stroke-width="2" opacity=".8"/></g><text x="148" y="296" text-anchor="start" fill="#65EFD2" font-family="Segoe UI, Arial, sans-serif" font-size="25" font-weight="700">Player kiosk</text><text x="148" y="329" text-anchor="start" fill="#F0F6F8" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400">Start, ask for hints, answer</text><path d="M450 305H545" stroke="#65EFD2" stroke-width="3" /><path d="M558 305l-14 -7v14Z" fill="#65EFD2"/><rect x="54" y="394" width="388" height="122" rx="16" fill="#101B28" stroke="#293B4B" stroke-width="1.5"/><rect x="74" y="428" width="54" height="54" rx="13" fill="#080E17" stroke="#293B4B" stroke-width="1.5"/><g transform="translate(77 431)">
           <path d="M5 24c6-9 13-13 19-13s13 4 19 13c-6 9-13 13-19 13S11 33 5 24Z" fill="#0B1823" stroke="#55D9F4" stroke-width="2"/>
-          <circle cx="24" cy="24" r="6" fill="none" stroke="#55D9F4" stroke-width="2"/><circle cx="24" cy="24" r="2.5" fill="#55D9F4"/></g>
-      <text x="945" y="275.0" fill="#F0F6F8" font-family="Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="15" font-weight="600">Spectator UI</text>
-      <text x="945" y="295.0" fill="#A0B2C3" font-family="Consolas,SFMono-Regular,Menlo,monospace" font-size="11">read-only</text>
-    </g>
-
-    <g class="node">
-      <rect x="1085" y="255" width="245" height="105" rx="14" fill="#142331" stroke="#F4C77B" stroke-opacity=".78" stroke-width="1.6"/>
-      <rect x="1085" y="255" width="4" height="105" rx="2" fill="#F4C77B"/>
-      <g transform="translate(1095,277.5)">
-          <ellipse cx="24" cy="11" rx="15" ry="5.5" fill="#0B1823" stroke="#F4C77B" stroke-width="2"/>
-          <path d="M9 11v26c0 3 6.7 5.5 15 5.5s15-2.5 15-5.5V11" fill="#0B1823" stroke="#F4C77B" stroke-width="2"/>
-          <path d="M9 18c0 3 6.7 5.5 15 5.5s15-2.5 15-5.5M9 26c0 3 6.7 5.5 15 5.5s15-2.5 15-5.5" fill="none" stroke="#F4C77B" stroke-width="1.6" opacity=".7"/></g>
-      <text x="1155" y="297.5" fill="#F0F6F8" font-family="Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="15" font-weight="600">SQLite WAL</text>
-      <text x="1155" y="317.5" fill="#A0B2C3" font-family="Consolas,SFMono-Regular,Menlo,monospace" font-size="11">practice / live</text>
-    </g>
-
-    <g class="node">
-      <rect x="1085" y="445" width="245" height="105" rx="14" fill="#142331" stroke="#F4C77B" stroke-opacity=".78" stroke-width="1.6"/>
-      <rect x="1085" y="445" width="4" height="105" rx="2" fill="#F4C77B"/>
-      <g transform="translate(1095,467.5)">
-          <ellipse cx="21" cy="12" rx="13" ry="4.5" fill="#0B1823" stroke="#F4C77B" stroke-width="2"/>
-          <path d="M8 12v24c0 2.5 5.8 4.5 13 4.5s13-2 13-4.5V12" fill="#0B1823" stroke="#F4C77B" stroke-width="2"/>
-          <circle cx="35" cy="34" r="9" fill="#101B28" stroke="#F4C77B" stroke-width="2"/>
-          <path d="M31 34l2.8 2.8L39 31" fill="none" stroke="#F4C77B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
-      <text x="1155" y="487.5" fill="#F0F6F8" font-family="Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="15" font-weight="600">Backups</text>
-      <text x="1155" y="507.5" fill="#A0B2C3" font-family="Consolas,SFMono-Regular,Menlo,monospace" font-size="11">checksummed</text>
-    </g>
-
-    <g class="edge">
-      <path d="M290 307 H380" fill="none" stroke="#65EFD2" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-65EFD2)"/>
-      <rect x="291.0" y="276.0" width="88.0" height="20" rx="6" fill="#080E17" fill-opacity=".96" stroke="#65EFD2" stroke-opacity=".35" stroke-width="1"/><text x="335.0" y="290.0" fill="#65EFD2" font-family="Consolas,SFMono-Regular,Menlo,monospace" font-size="11" text-anchor="middle">one action</text>
-    </g>
-
-    <g class="edge">
-      <path d="M290 497 H380" fill="none" stroke="#F4C77B" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#arrow-F4C77B)"/>
-      <rect x="273.5" y="466.0" width="123.0" height="20" rx="6" fill="#080E17" fill-opacity=".96" stroke="#F4C77B" stroke-opacity=".35" stroke-width="1"/><text x="335.0" y="480.0" fill="#F4C77B" font-family="Consolas,SFMono-Regular,Menlo,monospace" font-size="11" text-anchor="middle">password + CSRF</text>
-    </g>
-
-    <g class="edge">
-      <path d="M595 307 H620 V390 H630" fill="none" stroke="#65EFD2" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-65EFD2)"/>
-      
-    </g>
-
-    <g class="edge">
-      <path d="M595 497 H620 V435 H630" fill="none" stroke="#F4C77B" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#arrow-F4C77B)"/>
-      
-    </g>
-
-    <g class="edge">
-      <path d="M845 375 C920 200 1010 200 1075 285" fill="none" stroke="#65EFD2" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-65EFD2)"/>
-      <rect x="944.5" y="191.0" width="81.0" height="20" rx="6" fill="#080E17" fill-opacity=".96" stroke="#65EFD2" stroke-opacity=".35" stroke-width="1"/><text x="985.0" y="205.0" fill="#65EFD2" font-family="Consolas,SFMono-Regular,Menlo,monospace" font-size="11" text-anchor="middle">atomic tx</text>
-    </g>
-
-    <g class="edge">
-      <path d="M845 400 C870 365 900 355 935 345" fill="none" stroke="#55D9F4" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#arrow-55D9F4)"/>
-      <rect x="852.5" y="371.0" width="95.0" height="20" rx="6" fill="#080E17" fill-opacity=".96" stroke="#55D9F4" stroke-opacity=".35" stroke-width="1"/><text x="900.0" y="385.0" fill="#55D9F4" font-family="Consolas,SFMono-Regular,Menlo,monospace" font-size="11" text-anchor="middle">1s snapshot</text>
-    </g>
-
-    <g class="edge">
-      <path d="M845 445 C940 560 1020 560 1075 495" fill="none" stroke="#F4C77B" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#arrow-F4C77B)"/>
-      <rect x="908.5" y="561.0" width="123.0" height="20" rx="6" fill="#080E17" fill-opacity=".96" stroke="#F4C77B" stroke-opacity=".35" stroke-width="1"/><text x="970.0" y="575.0" fill="#F4C77B" font-family="Consolas,SFMono-Regular,Menlo,monospace" font-size="11" text-anchor="middle">backup / export</text>
-    </g>
-
-    <g class="edge">
-      <path d="M1205 360 V435" fill="none" stroke="#F4C77B" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#arrow-F4C77B)"/>
-      
-    </g>
-  <line x1="48" y1="722" x2="1392" y2="722" stroke="#293B4B" stroke-width="1"/>
-  <text x="48" y="752" fill="#A0B2C3" font-family="Consolas,SFMono-Regular,Menlo,monospace" font-size="11" letter-spacing="1">NINTH SIGNAL  ·  OFFLINE KIOSK ARCHITECTURE  ·  19,683 → 1</text>
+          <circle cx="24" cy="24" r="6" fill="none" stroke="#55D9F4" stroke-width="2"/><circle cx="24" cy="24" r="2.5" fill="#55D9F4"/></g><text x="148" y="446" text-anchor="start" fill="#55D9F4" font-family="Segoe UI, Arial, sans-serif" font-size="25" font-weight="700">Spectator display</text><text x="148" y="479" text-anchor="start" fill="#F0F6F8" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400">Poll progress every second</text><path d="M450 455H545" stroke="#55D9F4" stroke-width="3" stroke-dasharray="7 6"/><path d="M558 455l-14 -7v14Z" fill="#55D9F4"/><rect x="54" y="544" width="388" height="122" rx="16" fill="#101B28" stroke="#293B4B" stroke-width="1.5"/><rect x="74" y="578" width="54" height="54" rx="13" fill="#080E17" stroke="#293B4B" stroke-width="1.5"/><g transform="translate(77 581)">
+          <rect x="5" y="7" width="38" height="34" rx="4" fill="#0B1823" stroke="#F4C77B" stroke-width="2"/>
+          <path d="M12 17l5 5-5 5M21 28h12" stroke="#F4C77B" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g><text x="148" y="596" text-anchor="start" fill="#F4C77B" font-family="Segoe UI, Arial, sans-serif" font-size="25" font-weight="700">Operator console</text><text x="148" y="629" text-anchor="start" fill="#F0F6F8" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400">Sign in to manage the kiosk</text><path d="M450 605H545" stroke="#F4C77B" stroke-width="3" /><path d="M558 605l-14 -7v14Z" fill="#F4C77B"/><rect x="566" y="244" width="350" height="422" rx="16" fill="#10272F" stroke="#65EFD2" stroke-width="1.5"/><rect x="594" y="272" width="54" height="54" rx="13" fill="#080E17" stroke="#293B4B" stroke-width="1.5"/><g transform="translate(597 275)">
+          <rect x="7" y="7" width="34" height="12" rx="3" fill="#0B1823" stroke="#65EFD2" stroke-width="2"/>
+          <rect x="7" y="22" width="34" height="12" rx="3" fill="#0B1823" stroke="#65EFD2" stroke-width="2"/>
+          <rect x="7" y="37" width="34" height="5" rx="2" fill="#0B1823" stroke="#65EFD2" stroke-width="1.6"/>
+          <circle cx="13" cy="13" r="1.8" fill="#65EFD2"/><circle cx="13" cy="28" r="1.8" fill="#65EFD2"/>
+          <path d="M20 13h16M20 28h16" stroke="#65EFD2" stroke-width="1.8" opacity=".7"/></g><text x="594" y="371" text-anchor="start" fill="#F0F6F8" font-family="Segoe UI, Arial, sans-serif" font-size="32" font-weight="700">Node.js server</text><text x="594" y="407" text-anchor="start" fill="#65EFD2" font-family="Consolas, monospace" font-size="21" font-weight="400">127.0.0.1:4173</text><path d="M594 439H888" stroke="#36545E"/><text x="594" y="480" text-anchor="start" fill="#F0F6F8" font-family="Segoe UI, Arial, sans-serif" font-size="23" font-weight="700">HTTP API</text><text x="594" y="511" text-anchor="start" fill="#A0B2C3" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400">Checks access and sessions</text><text x="594" y="570" text-anchor="start" fill="#F0F6F8" font-family="Segoe UI, Arial, sans-serif" font-size="23" font-weight="700">Puzzle engine</text><text x="594" y="601" text-anchor="start" fill="#A0B2C3" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400">Builds and checks puzzles</text><path d="M924 305H1019" stroke="#65EFD2" stroke-width="3" /><path d="M1032 305l-14 -7v14Z" fill="#65EFD2"/><rect x="1040" y="244" width="346" height="122" rx="16" fill="#101B28" stroke="#293B4B" stroke-width="1.5"/><rect x="1060" y="278" width="54" height="54" rx="13" fill="#080E17" stroke="#293B4B" stroke-width="1.5"/><g transform="translate(1063 281)">
+          <ellipse cx="24" cy="11" rx="15" ry="5.5" fill="#0B1823" stroke="#65EFD2" stroke-width="2"/>
+          <path d="M9 11v26c0 3 6.7 5.5 15 5.5s15-2.5 15-5.5V11" fill="#0B1823" stroke="#65EFD2" stroke-width="2"/>
+          <path d="M9 18c0 3 6.7 5.5 15 5.5s15-2.5 15-5.5M9 26c0 3 6.7 5.5 15 5.5s15-2.5 15-5.5" fill="none" stroke="#65EFD2" stroke-width="1.6" opacity=".7"/></g><text x="1134" y="296" text-anchor="start" fill="#65EFD2" font-family="Segoe UI, Arial, sans-serif" font-size="25" font-weight="700">SQLite</text><text x="1134" y="329" text-anchor="start" fill="#F0F6F8" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400">Mission and receipts</text><path d="M924 455H1019" stroke="#55D9F4" stroke-width="3" /><path d="M1032 455l-14 -7v14Z" fill="#55D9F4"/><rect x="1040" y="394" width="346" height="122" rx="16" fill="#101B28" stroke="#293B4B" stroke-width="1.5"/><rect x="1060" y="428" width="54" height="54" rx="13" fill="#080E17" stroke="#293B4B" stroke-width="1.5"/><g transform="translate(1063 431)">
+          <ellipse cx="21" cy="12" rx="13" ry="4.5" fill="#0B1823" stroke="#55D9F4" stroke-width="2"/>
+          <path d="M8 12v24c0 2.5 5.8 4.5 13 4.5s13-2 13-4.5V12" fill="#0B1823" stroke="#55D9F4" stroke-width="2"/>
+          <circle cx="35" cy="34" r="9" fill="#101B28" stroke="#55D9F4" stroke-width="2"/>
+          <path d="M31 34l2.8 2.8L39 31" fill="none" stroke="#55D9F4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><text x="1134" y="446" text-anchor="start" fill="#55D9F4" font-family="Segoe UI, Arial, sans-serif" font-size="25" font-weight="700">Backups</text><text x="1134" y="479" text-anchor="start" fill="#F0F6F8" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400">Database and checksum</text><path d="M924 605H1019" stroke="#F4C77B" stroke-width="3" /><path d="M1032 605l-14 -7v14Z" fill="#F4C77B"/><rect x="1040" y="544" width="346" height="122" rx="16" fill="#101B28" stroke="#293B4B" stroke-width="1.5"/><rect x="1060" y="578" width="54" height="54" rx="13" fill="#080E17" stroke="#293B4B" stroke-width="1.5"/><g transform="translate(1063 581)">
+          <path d="M12 5h16l9 9v27a2 2 0 0 1-2 2H12a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z" fill="#0B1823" stroke="#F4C77B" stroke-width="2"/>
+          <path d="M28 5v9h9M16 24h15M16 30h15M16 36h9" stroke="#F4C77B" stroke-width="1.8" fill="none"/></g><text x="1134" y="596" text-anchor="start" fill="#F4C77B" font-family="Segoe UI, Arial, sans-serif" font-size="25" font-weight="700">JSON export</text><text x="1134" y="629" text-anchor="start" fill="#F0F6F8" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400">Operator download</text>
+<path d="M54 697H1386" stroke="#293B4B" stroke-width="2"/>
+<circle cx="65" cy="737" r="6" fill="#65EFD2"/>
+<text x="88" y="744" text-anchor="start" fill="#C8D9E2" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="400">Practice and live events use separate SQLite files. Players need no account or internet connection.</text>
 </svg>

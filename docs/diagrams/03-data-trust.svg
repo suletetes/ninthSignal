@@ -1,183 +1,47 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 780" width="1440" height="780" role="img" aria-label="Data &amp; Trust Boundaries">
-  <defs>
-    <radialGradient id="glow" cx="18%" cy="18%" r="70%">
-      <stop offset="0%" stop-color="#132C36"/><stop offset="100%" stop-color="#080E17"/>
-    </radialGradient>
-    <linearGradient id="bar" x1="0" x2="1"><stop offset="0%" stop-color="#65EFD2"/><stop offset="100%" stop-color="#55D9F4"/></linearGradient>
-    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-      <path d="M40 0H0V40" fill="none" stroke="#293B4B" stroke-opacity=".28" stroke-width="1"/>
-    </pattern>
-    <marker id="arrow-65EFD2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0 1L9 5L0 9z" fill="#65EFD2"/></marker>
-<marker id="arrow-55D9F4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0 1L9 5L0 9z" fill="#55D9F4"/></marker>
-<marker id="arrow-F4C77B" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0 1L9 5L0 9z" fill="#F4C77B"/></marker>
-<marker id="arrow-FF9C9C" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0 1L9 5L0 9z" fill="#FF9C9C"/></marker>
-  </defs>
-  <rect width="1440" height="780" fill="url(#glow)"/>
-  <rect width="1440" height="780" fill="url(#grid)"/>
-  <rect x="0" y="0" width="1440" height="4" fill="url(#bar)"/>
-  <text x="48" y="56" fill="#65EFD2" font-family="Consolas,SFMono-Regular,Menlo,monospace" font-size="12" letter-spacing="2.5">03 / WHAT IS STORED AND WHO SEES WHAT</text>
-  <text x="48" y="96" fill="#F0F6F8" font-family="Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="30" font-weight="700">Data &amp; Trust Boundaries</text>
-  <line x1="48" y1="118" x2="1392" y2="118" stroke="#293B4B" stroke-width="1.2"/>
-  
-    <g class="zone">
-      <rect x="40" y="150" width="285" height="560" rx="18" fill="#101B28" fill-opacity=".55" stroke="#FF9C9C" stroke-width="1.3" stroke-dasharray="6 5"/>
-      <text x="58" y="176" fill="#FF9C9C" font-family="Consolas,SFMono-Regular,Menlo,monospace" font-size="11" letter-spacing="1.5">SERVER-ONLY SECRETS</text>
-    </g>
-
-    <g class="zone">
-      <rect x="360" y="150" width="395" height="560" rx="18" fill="#101B28" fill-opacity=".55" stroke="#F4C77B" stroke-width="1.3" stroke-dasharray="6 5"/>
-      <text x="378" y="176" fill="#F4C77B" font-family="Consolas,SFMono-Regular,Menlo,monospace" font-size="11" letter-spacing="1.5">SQLITE TABLES</text>
-    </g>
-
-    <g class="zone">
-      <rect x="790" y="150" width="315" height="560" rx="18" fill="#101B28" fill-opacity=".55" stroke="#55D9F4" stroke-width="1.3" stroke-dasharray="6 5"/>
-      <text x="808" y="176" fill="#55D9F4" font-family="Consolas,SFMono-Regular,Menlo,monospace" font-size="11" letter-spacing="1.5">PUBLIC SURFACES</text>
-    </g>
-
-    <g class="zone">
-      <rect x="1140" y="150" width="260" height="560" rx="18" fill="#101B28" fill-opacity=".55" stroke="#65EFD2" stroke-width="1.3" stroke-dasharray="6 5"/>
-      <text x="1158" y="176" fill="#65EFD2" font-family="Consolas,SFMono-Regular,Menlo,monospace" font-size="11" letter-spacing="1.5">OPERATOR / OFFLINE</text>
-    </g>
-
-    <g class="node">
-      <rect x="70" y="245" width="225" height="105" rx="14" fill="#142331" stroke="#FF9C9C" stroke-opacity=".78" stroke-width="1.6"/>
-      <rect x="70" y="245" width="4" height="105" rx="2" fill="#FF9C9C"/>
-      <g transform="translate(80,267.5)">
-          <circle cx="16" cy="16" r="8" fill="#0B1823" stroke="#FF9C9C" stroke-width="2"/><circle cx="16" cy="16" r="2.5" fill="#FF9C9C"/>
-          <path d="M22 22l14 14M30 30l4-4M34 34l4-4" stroke="#FF9C9C" stroke-width="2.4" stroke-linecap="round"/></g>
-      <text x="140" y="287.5" fill="#F0F6F8" font-family="Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="15" font-weight="600">Mission seed</text>
-      <text x="140" y="307.5" fill="#A0B2C3" font-family="Consolas,SFMono-Regular,Menlo,monospace" font-size="11">random UUID</text>
-    </g>
-
-    <g class="node">
-      <rect x="70" y="455" width="225" height="105" rx="14" fill="#142331" stroke="#FF9C9C" stroke-opacity=".78" stroke-width="1.6"/>
-      <rect x="70" y="455" width="4" height="105" rx="2" fill="#FF9C9C"/>
-      <g transform="translate(80,477.5)">
-          <circle cx="16" cy="16" r="8" fill="#0B1823" stroke="#FF9C9C" stroke-width="2"/><circle cx="16" cy="16" r="2.5" fill="#FF9C9C"/>
-          <path d="M22 22l14 14M30 30l4-4M34 34l4-4" stroke="#FF9C9C" stroke-width="2.4" stroke-linecap="round"/></g>
-      <text x="140" y="497.5" fill="#F0F6F8" font-family="Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="15" font-weight="600">Operator password</text>
-      <text x="140" y="517.5" fill="#A0B2C3" font-family="Consolas,SFMono-Regular,Menlo,monospace" font-size="11">local file / env</text>
-    </g>
-
-    <g class="node">
-      <rect x="390" y="205" width="330" height="88" rx="14" fill="#142331" stroke="#F4C77B" stroke-opacity=".78" stroke-width="1.6"/>
-      <rect x="390" y="205" width="4" height="88" rx="2" fill="#F4C77B"/>
-      <g transform="translate(400,219.0)">
-          <ellipse cx="24" cy="11" rx="15" ry="5.5" fill="#0B1823" stroke="#F4C77B" stroke-width="2"/>
-          <path d="M9 11v26c0 3 6.7 5.5 15 5.5s15-2.5 15-5.5V11" fill="#0B1823" stroke="#F4C77B" stroke-width="2"/>
-          <path d="M9 18c0 3 6.7 5.5 15 5.5s15-2.5 15-5.5M9 26c0 3 6.7 5.5 15 5.5s15-2.5 15-5.5" fill="none" stroke="#F4C77B" stroke-width="1.6" opacity=".7"/></g>
-      <text x="460" y="239.0" fill="#F0F6F8" font-family="Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="15" font-weight="600">state</text>
-      <text x="460" y="259.0" fill="#A0B2C3" font-family="Consolas,SFMono-Regular,Menlo,monospace" font-size="11">accepted symbols</text>
-    </g>
-
-    <g class="node">
-      <rect x="390" y="312" width="330" height="88" rx="14" fill="#142331" stroke="#F4C77B" stroke-opacity=".78" stroke-width="1.6"/>
-      <rect x="390" y="312" width="4" height="88" rx="2" fill="#F4C77B"/>
-      <g transform="translate(400,326.0)">
-          <ellipse cx="24" cy="11" rx="15" ry="5.5" fill="#0B1823" stroke="#F4C77B" stroke-width="2"/>
-          <path d="M9 11v26c0 3 6.7 5.5 15 5.5s15-2.5 15-5.5V11" fill="#0B1823" stroke="#F4C77B" stroke-width="2"/>
-          <path d="M9 18c0 3 6.7 5.5 15 5.5s15-2.5 15-5.5M9 26c0 3 6.7 5.5 15 5.5s15-2.5 15-5.5" fill="none" stroke="#F4C77B" stroke-width="1.6" opacity=".7"/></g>
-      <text x="460" y="346.0" fill="#F0F6F8" font-family="Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="15" font-weight="600">contributions</text>
-      <text x="460" y="366.0" fill="#A0B2C3" font-family="Consolas,SFMono-Regular,Menlo,monospace" font-size="11">certificates</text>
-    </g>
-
-    <g class="node">
-      <rect x="390" y="419" width="330" height="88" rx="14" fill="#142331" stroke="#55D9F4" stroke-opacity=".78" stroke-width="1.6"/>
-      <rect x="390" y="419" width="4" height="88" rx="2" fill="#55D9F4"/>
-      <g transform="translate(400,433.0)">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 780"
+ width="1440" height="780" role="img" aria-labelledby="title desc">
+<title id="title">Data and trust boundaries</title>
+<desc id="desc">Public views show progress. Only an authenticated operator can download the full mission record. Keep exports private. The offline verifier uses each seed to rebuild puzzles, check certificates and validate the manifest.</desc>
+<defs>
+ <radialGradient id="sky" cx="12%" cy="0%" r="95%">
+  <stop stop-color="#113039"/><stop offset="1" stop-color="#080E17"/>
+ </radialGradient>
+</defs>
+<rect width="1440" height="780" fill="url(#sky)"/>
+<path d="M52 48l15-15 15 15-15 15Z M61 48l6-6 6 6-6 6Z" stroke="#65EFD2" stroke-width="3" fill="none"/>
+<text x="98" y="55" text-anchor="start" fill="#F0F6F8" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700">NINTH SIGNAL</text>
+<text x="277" y="55" text-anchor="start" fill="#A0B2C3" font-family="Consolas, monospace" font-size="18" font-weight="400">/   ARCHITECTURE</text>
+<text x="1068" y="55" text-anchor="start" fill="#65EFD2" font-family="Consolas, monospace" font-size="19" font-weight="700">03 / 04</text>
+<circle cx="1200" cy="48" r="5" fill="#65EFD2"/><circle cx="1222" cy="48" r="5" fill="#65EFD2"/><circle cx="1244" cy="48" r="5" fill="#65EFD2"/><circle cx="1266" cy="48" r="5" fill="#293B4B"/><circle cx="1288" cy="48" r="5" fill="#293B4B"/><circle cx="1310" cy="48" r="5" fill="#293B4B"/><circle cx="1332" cy="48" r="5" fill="#293B4B"/><circle cx="1354" cy="48" r="5" fill="#293B4B"/><circle cx="1376" cy="48" r="5" fill="#293B4B"/>
+<text x="52" y="124" text-anchor="start" fill="#F0F6F8" font-family="Segoe UI, Arial, sans-serif" font-size="50" font-weight="700">Data and trust boundaries</text>
+<text x="54" y="165" text-anchor="start" fill="#BED0DC" font-family="Segoe UI, Arial, sans-serif" font-size="23" font-weight="400">Public views show progress. Only an authenticated operator can download the full mission record.</text>
+<text x="54" y="222" text-anchor="start" fill="#A0B2C3" font-family="Consolas, monospace" font-size="18" font-weight="700">LOCAL SERVER</text><text x="534" y="222" text-anchor="start" fill="#A0B2C3" font-family="Consolas, monospace" font-size="18" font-weight="700">ACCESS RULE</text><text x="1014" y="222" text-anchor="start" fill="#A0B2C3" font-family="Consolas, monospace" font-size="18" font-weight="700">RECIPIENT</text><rect x="54" y="244" width="372" height="122" rx="16" fill="#101B28" stroke="#293B4B" stroke-width="1.5"/><rect x="74" y="278" width="54" height="54" rx="13" fill="#080E17" stroke="#293B4B" stroke-width="1.5"/><g transform="translate(77 281)">
+          <ellipse cx="24" cy="11" rx="15" ry="5.5" fill="#0B1823" stroke="#65EFD2" stroke-width="2"/>
+          <path d="M9 11v26c0 3 6.7 5.5 15 5.5s15-2.5 15-5.5V11" fill="#0B1823" stroke="#65EFD2" stroke-width="2"/>
+          <path d="M9 18c0 3 6.7 5.5 15 5.5s15-2.5 15-5.5M9 26c0 3 6.7 5.5 15 5.5s15-2.5 15-5.5" fill="none" stroke="#65EFD2" stroke-width="1.6" opacity=".7"/></g><text x="148" y="296" text-anchor="start" fill="#65EFD2" font-family="Segoe UI, Arial, sans-serif" font-size="25" font-weight="700">Mission state</text><text x="148" y="329" text-anchor="start" fill="#F0F6F8" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400">Symbols and progress</text><rect x="534" y="244" width="372" height="122" rx="16" fill="#101B28" stroke="#293B4B" stroke-width="1.5"/><rect x="554" y="278" width="54" height="54" rx="13" fill="#080E17" stroke="#293B4B" stroke-width="1.5"/><g transform="translate(557 281)">
+          <rect x="5" y="8" width="38" height="31" rx="4" fill="#0B1823" stroke="#65EFD2" stroke-width="2"/>
+          <path d="M5 16h38" stroke="#65EFD2" stroke-width="1.8"/>
+          <circle cx="11" cy="12" r="1.6" fill="#65EFD2"/><circle cx="16" cy="12" r="1.6" fill="#65EFD2" opacity=".6"/>
+          <path d="M14 24h20M14 30h13" stroke="#65EFD2" stroke-width="2" stroke-linecap="round" opacity=".85"/></g><text x="628" y="296" text-anchor="start" fill="#65EFD2" font-family="Segoe UI, Arial, sans-serif" font-size="25" font-weight="700">Public snapshot</text><text x="628" y="329" text-anchor="start" fill="#F0F6F8" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400">GET /api/state</text><path d="M434 305H513" stroke="#65EFD2" stroke-width="3" /><path d="M526 305l-14 -7v14Z" fill="#65EFD2"/><rect x="1014" y="244" width="372" height="122" rx="16" fill="#101B28" stroke="#293B4B" stroke-width="1.5"/><rect x="1034" y="278" width="54" height="54" rx="13" fill="#080E17" stroke="#293B4B" stroke-width="1.5"/><g transform="translate(1037 281)">
+          <circle cx="17" cy="15" r="5.5" fill="#0B1823" stroke="#65EFD2" stroke-width="2"/>
+          <path d="M7 38c0-6 4.5-10 10-10s10 4 10 10" fill="#0B1823" stroke="#65EFD2" stroke-width="2"/>
+          <circle cx="33" cy="17" r="4.5" fill="#0B1823" stroke="#65EFD2" stroke-width="2" opacity=".8"/>
+          <path d="M27 38c0-5 3-8 6-8s6 3 6 8" fill="#0B1823" stroke="#65EFD2" stroke-width="2" opacity=".8"/></g><text x="1108" y="296" text-anchor="start" fill="#65EFD2" font-family="Segoe UI, Arial, sans-serif" font-size="25" font-weight="700">Player kiosk</text><text x="1108" y="329" text-anchor="start" fill="#F0F6F8" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400">No mission seed</text><path d="M914 305H993" stroke="#65EFD2" stroke-width="3" /><path d="M1006 305l-14 -7v14Z" fill="#65EFD2"/><rect x="54" y="394" width="372" height="122" rx="16" fill="#101B28" stroke="#293B4B" stroke-width="1.5"/><rect x="74" y="428" width="54" height="54" rx="13" fill="#080E17" stroke="#293B4B" stroke-width="1.5"/><g transform="translate(77 431)">
           <ellipse cx="24" cy="11" rx="15" ry="5.5" fill="#0B1823" stroke="#55D9F4" stroke-width="2"/>
           <path d="M9 11v26c0 3 6.7 5.5 15 5.5s15-2.5 15-5.5V11" fill="#0B1823" stroke="#55D9F4" stroke-width="2"/>
-          <path d="M9 18c0 3 6.7 5.5 15 5.5s15-2.5 15-5.5M9 26c0 3 6.7 5.5 15 5.5s15-2.5 15-5.5" fill="none" stroke="#55D9F4" stroke-width="1.6" opacity=".7"/></g>
-      <text x="460" y="453.0" fill="#F0F6F8" font-family="Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="15" font-weight="600">receipts · events</text>
-      <text x="460" y="473.0" fill="#A0B2C3" font-family="Consolas,SFMono-Regular,Menlo,monospace" font-size="11">idempotency · audit</text>
-    </g>
-
-    <g class="node">
-      <rect x="390" y="526" width="330" height="88" rx="14" fill="#142331" stroke="#55D9F4" stroke-opacity=".78" stroke-width="1.6"/>
-      <rect x="390" y="526" width="4" height="88" rx="2" fill="#55D9F4"/>
-      <g transform="translate(400,540.0)">
-          <ellipse cx="24" cy="11" rx="15" ry="5.5" fill="#0B1823" stroke="#55D9F4" stroke-width="2"/>
-          <path d="M9 11v26c0 3 6.7 5.5 15 5.5s15-2.5 15-5.5V11" fill="#0B1823" stroke="#55D9F4" stroke-width="2"/>
-          <path d="M9 18c0 3 6.7 5.5 15 5.5s15-2.5 15-5.5M9 26c0 3 6.7 5.5 15 5.5s15-2.5 15-5.5" fill="none" stroke="#55D9F4" stroke-width="1.6" opacity=".7"/></g>
-      <text x="460" y="560.0" fill="#F0F6F8" font-family="Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="15" font-weight="600">archive</text>
-      <text x="460" y="580.0" fill="#A0B2C3" font-family="Consolas,SFMono-Regular,Menlo,monospace" font-size="11">completed missions</text>
-    </g>
-
-    <g class="node">
-      <rect x="825" y="245" width="245" height="100" rx="14" fill="#142331" stroke="#55D9F4" stroke-opacity=".78" stroke-width="1.6"/>
-      <rect x="825" y="245" width="4" height="100" rx="2" fill="#55D9F4"/>
-      <g transform="translate(835,265.0)">
-          <rect x="5" y="8" width="38" height="31" rx="4" fill="#0B1823" stroke="#55D9F4" stroke-width="2"/>
-          <path d="M5 16h38" stroke="#55D9F4" stroke-width="1.8"/>
-          <circle cx="11" cy="12" r="1.6" fill="#55D9F4"/><circle cx="16" cy="12" r="1.6" fill="#55D9F4" opacity=".6"/>
-          <path d="M14 24h20M14 30h13" stroke="#55D9F4" stroke-width="2" stroke-linecap="round" opacity=".85"/></g>
-      <text x="895" y="285.0" fill="#F0F6F8" font-family="Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="15" font-weight="600">GET /api/state</text>
-      <text x="895" y="305.0" fill="#A0B2C3" font-family="Consolas,SFMono-Regular,Menlo,monospace" font-size="11">csrf + version</text>
-    </g>
-
-    <g class="node">
-      <rect x="825" y="455" width="245" height="100" rx="14" fill="#142331" stroke="#55D9F4" stroke-opacity=".78" stroke-width="1.6"/>
-      <rect x="825" y="455" width="4" height="100" rx="2" fill="#55D9F4"/>
-      <g transform="translate(835,475.0)">
+          <path d="M9 18c0 3 6.7 5.5 15 5.5s15-2.5 15-5.5M9 26c0 3 6.7 5.5 15 5.5s15-2.5 15-5.5" fill="none" stroke="#55D9F4" stroke-width="1.6" opacity=".7"/></g><text x="148" y="446" text-anchor="start" fill="#55D9F4" font-family="Segoe UI, Arial, sans-serif" font-size="25" font-weight="700">Mission state</text><text x="148" y="479" text-anchor="start" fill="#F0F6F8" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400">Same shared progress</text><rect x="534" y="394" width="372" height="122" rx="16" fill="#101B28" stroke="#293B4B" stroke-width="1.5"/><rect x="554" y="428" width="54" height="54" rx="13" fill="#080E17" stroke="#293B4B" stroke-width="1.5"/><g transform="translate(557 431)">
           <path d="M5 24c6-9 13-13 19-13s13 4 19 13c-6 9-13 13-19 13S11 33 5 24Z" fill="#0B1823" stroke="#55D9F4" stroke-width="2"/>
-          <circle cx="24" cy="24" r="6" fill="none" stroke="#55D9F4" stroke-width="2"/><circle cx="24" cy="24" r="2.5" fill="#55D9F4"/></g>
-      <text x="895" y="495.0" fill="#F0F6F8" font-family="Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="15" font-weight="600">GET /api/spectator</text>
-      <text x="895" y="515.0" fill="#A0B2C3" font-family="Consolas,SFMono-Regular,Menlo,monospace" font-size="11">aggregate only</text>
-    </g>
-
-    <g class="node">
-      <rect x="1170" y="245" width="205" height="100" rx="14" fill="#142331" stroke="#F4C77B" stroke-opacity=".78" stroke-width="1.6"/>
-      <rect x="1170" y="245" width="4" height="100" rx="2" fill="#F4C77B"/>
-      <g transform="translate(1180,265.0)">
+          <circle cx="24" cy="24" r="6" fill="none" stroke="#55D9F4" stroke-width="2"/><circle cx="24" cy="24" r="2.5" fill="#55D9F4"/></g><text x="628" y="446" text-anchor="start" fill="#55D9F4" font-family="Segoe UI, Arial, sans-serif" font-size="25" font-weight="700">Spectator snapshot</text><text x="628" y="479" text-anchor="start" fill="#F0F6F8" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400">GET /api/spectator</text><path d="M434 455H513" stroke="#55D9F4" stroke-width="3" stroke-dasharray="7 6"/><path d="M526 455l-14 -7v14Z" fill="#55D9F4"/><rect x="1014" y="394" width="372" height="122" rx="16" fill="#101B28" stroke="#293B4B" stroke-width="1.5"/><rect x="1034" y="428" width="54" height="54" rx="13" fill="#080E17" stroke="#293B4B" stroke-width="1.5"/><g transform="translate(1037 431)">
+          <path d="M5 24c6-9 13-13 19-13s13 4 19 13c-6 9-13 13-19 13S11 33 5 24Z" fill="#0B1823" stroke="#55D9F4" stroke-width="2"/>
+          <circle cx="24" cy="24" r="6" fill="none" stroke="#55D9F4" stroke-width="2"/><circle cx="24" cy="24" r="2.5" fill="#55D9F4"/></g><text x="1108" y="446" text-anchor="start" fill="#55D9F4" font-family="Segoe UI, Arial, sans-serif" font-size="25" font-weight="700">Public display</text><text x="1108" y="479" text-anchor="start" fill="#F0F6F8" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400">No session details</text><path d="M914 455H993" stroke="#55D9F4" stroke-width="3" stroke-dasharray="7 6"/><path d="M1006 455l-14 -7v14Z" fill="#55D9F4"/><rect x="54" y="544" width="372" height="122" rx="16" fill="#101B28" stroke="#293B4B" stroke-width="1.5"/><rect x="74" y="578" width="54" height="54" rx="13" fill="#080E17" stroke="#293B4B" stroke-width="1.5"/><g transform="translate(77 581)">
+          <circle cx="16" cy="16" r="8" fill="#0B1823" stroke="#F4C77B" stroke-width="2"/><circle cx="16" cy="16" r="2.5" fill="#F4C77B"/>
+          <path d="M22 22l14 14M30 30l4-4M34 34l4-4" stroke="#F4C77B" stroke-width="2.4" stroke-linecap="round"/></g><text x="148" y="596" text-anchor="start" fill="#F4C77B" font-family="Segoe UI, Arial, sans-serif" font-size="25" font-weight="700">Private records</text><text x="148" y="629" text-anchor="start" fill="#F0F6F8" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400">Seed, archive and events</text><rect x="534" y="544" width="372" height="122" rx="16" fill="#101B28" stroke="#293B4B" stroke-width="1.5"/><rect x="554" y="578" width="54" height="54" rx="13" fill="#080E17" stroke="#293B4B" stroke-width="1.5"/><g transform="translate(557 581)">
+          <path d="M24 5l15 6v12c0 10-6.5 16-15 20-8.5-4-15-10-15-20V11l15-6Z" fill="#0B1823" stroke="#F4C77B" stroke-width="2"/>
+          <rect x="17" y="22" width="14" height="11" rx="2" fill="none" stroke="#F4C77B" stroke-width="2"/>
+          <path d="M20 22v-4a4 4 0 0 1 8 0v4" fill="none" stroke="#F4C77B" stroke-width="2"/></g><text x="628" y="596" text-anchor="start" fill="#F4C77B" font-family="Segoe UI, Arial, sans-serif" font-size="25" font-weight="700">Operator sign-in</text><text x="628" y="629" text-anchor="start" fill="#F0F6F8" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400">Session cookie required</text><path d="M434 605H513" stroke="#F4C77B" stroke-width="3" /><path d="M526 605l-14 -7v14Z" fill="#F4C77B"/><rect x="1014" y="544" width="372" height="122" rx="16" fill="#101B28" stroke="#293B4B" stroke-width="1.5"/><rect x="1034" y="578" width="54" height="54" rx="13" fill="#080E17" stroke="#293B4B" stroke-width="1.5"/><g transform="translate(1037 581)">
           <path d="M12 5h16l9 9v27a2 2 0 0 1-2 2H12a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z" fill="#0B1823" stroke="#F4C77B" stroke-width="2"/>
-          <path d="M28 5v9h9M16 24h15M16 30h15M16 36h9" stroke="#F4C77B" stroke-width="1.8" fill="none"/></g>
-      <text x="1240" y="285.0" fill="#F0F6F8" font-family="Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="15" font-weight="600">Export JSON</text>
-      <text x="1240" y="305.0" fill="#A0B2C3" font-family="Consolas,SFMono-Regular,Menlo,monospace" font-size="11">seed + certs</text>
-    </g>
-
-    <g class="node">
-      <rect x="1170" y="455" width="205" height="100" rx="14" fill="#142331" stroke="#65EFD2" stroke-opacity=".78" stroke-width="1.6"/>
-      <rect x="1170" y="455" width="4" height="100" rx="2" fill="#65EFD2"/>
-      <g transform="translate(1180,475.0)">
-          <circle cx="24" cy="24" r="17" fill="#0B1823" stroke="#65EFD2" stroke-width="2"/>
-          <path d="M15 24l6 6 12-13" fill="none" stroke="#65EFD2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
-      <text x="1240" y="495.0" fill="#F0F6F8" font-family="Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="15" font-weight="600">verify.mjs</text>
-      <text x="1240" y="515.0" fill="#A0B2C3" font-family="Consolas,SFMono-Regular,Menlo,monospace" font-size="11">recompute offline</text>
-    </g>
-
-    <g class="edge">
-      <path d="M295 297 H385" fill="none" stroke="#FF9C9C" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5"/>
-      <rect x="289.0" y="268.0" width="102.0" height="20" rx="6" fill="#080E17" fill-opacity=".96" stroke="#FF9C9C" stroke-opacity=".35" stroke-width="1"/><text x="340.0" y="282.0" fill="#FF9C9C" font-family="Consolas,SFMono-Regular,Menlo,monospace" font-size="11" text-anchor="middle">never public</text>
-    </g>
-
-    <g class="edge">
-      <path d="M720 249 H815" fill="none" stroke="#55D9F4" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-55D9F4)"/>
-      
-    </g>
-
-    <g class="edge">
-      <path d="M720 463 H815" fill="none" stroke="#55D9F4" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#arrow-55D9F4)"/>
-      
-    </g>
-
-    <g class="edge">
-      <path d="M720 356 C900 175 1040 175 1160 275" fill="none" stroke="#F4C77B" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#arrow-F4C77B)"/>
-      <rect x="950.0" y="161.0" width="60.0" height="20" rx="6" fill="#080E17" fill-opacity=".96" stroke="#F4C77B" stroke-opacity=".35" stroke-width="1"/><text x="980.0" y="175.0" fill="#F4C77B" font-family="Consolas,SFMono-Regular,Menlo,monospace" font-size="11" text-anchor="middle">export</text>
-    </g>
-
-    <g class="edge">
-      <path d="M1272 345 V445" fill="none" stroke="#65EFD2" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-65EFD2)"/>
-      
-    </g>
-
-    <g class="edge">
-      <path d="M182 560 C200 695 1000 695 1160 510" fill="none" stroke="#65EFD2" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#arrow-65EFD2)"/>
-      <rect x="644.5" y="681.0" width="151.0" height="20" rx="6" fill="#080E17" fill-opacity=".96" stroke="#65EFD2" stroke-opacity=".35" stroke-width="1"/><text x="720.0" y="695.0" fill="#65EFD2" font-family="Consolas,SFMono-Regular,Menlo,monospace" font-size="11" text-anchor="middle">recompute from seed</text>
-    </g>
-  <line x1="48" y1="722" x2="1392" y2="722" stroke="#293B4B" stroke-width="1"/>
-  <text x="48" y="752" fill="#A0B2C3" font-family="Consolas,SFMono-Regular,Menlo,monospace" font-size="11" letter-spacing="1">NINTH SIGNAL  ·  OFFLINE KIOSK ARCHITECTURE  ·  19,683 → 1</text>
+          <path d="M28 5v9h9M16 24h15M16 30h15M16 36h9" stroke="#F4C77B" stroke-width="1.8" fill="none"/></g><text x="1108" y="596" text-anchor="start" fill="#F4C77B" font-family="Segoe UI, Arial, sans-serif" font-size="25" font-weight="700">JSON export</text><text x="1108" y="629" text-anchor="start" fill="#F0F6F8" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400">Includes mission seeds</text><path d="M914 605H993" stroke="#F4C77B" stroke-width="3" /><path d="M1006 605l-14 -7v14Z" fill="#F4C77B"/>
+<path d="M54 697H1386" stroke="#293B4B" stroke-width="2"/>
+<circle cx="65" cy="737" r="6" fill="#65EFD2"/>
+<text x="88" y="744" text-anchor="start" fill="#C8D9E2" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="400">Keep exports private. The offline verifier uses each seed to rebuild puzzles, check certificates and validate the manifest.</text>
 </svg>
