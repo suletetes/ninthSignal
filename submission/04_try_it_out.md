@@ -1,3 +1,0 @@
-- **Public code repository:** `[FILL: https://github.com/YOUR_USERNAME/ninthSignal]` — must be public with an open-source LICENSE visible in the About section.
-- **Demo / test build:** `[FILL: link to judge-accessible build or hosted demo]`
-- **Testing instructions:** Run `npm start` on Node 22.13+ and open `http://127.0.0.1:4173`. The operator console is at `/operator`; the generated password is printed on first launch and stored in `data/operator-password.txt` (or set `OPERATOR_PASSWORD`). Set `MODE=live` for the separate live-event database. Complete nine contributions to see the finale. No account, internet connection or credentials are needed for the kiosk itself.
