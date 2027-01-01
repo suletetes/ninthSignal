@@ -23,6 +23,7 @@ let soundOn = localStorage.getItem('ninth-sound') === 'on';
 let audio = null;
 
 async function api(path, body) {
+  if (window.ninthWeb) return window.ninthWeb(path, body);
   const options = body === undefined ? {} : {
     method: 'POST',
     headers: {'Content-Type': 'application/json', 'X-CSRF': state?.csrf ?? ''},
@@ -36,9 +37,14 @@ async function api(path, body) {
 
 function notice(message, error = false) {
   const feedback = $('feedback');
+  if (window.ninthWeb) {
+    const anchor = session ? $('choices') : state?.complete ? $('chain') : $('start');
+    anchor.after(feedback);
+  }
   feedback.textContent = message;
   feedback.hidden = !message;
   feedback.classList.toggle('error', error);
+  if (window.ninthWeb && message) feedback.scrollIntoView({block:'nearest'});
 }
 
 function tone(frequency = 660, duration = 0.18, type = 'sine') {
@@ -182,6 +188,7 @@ function playSequence() {
 
 function resetFinaleIdle() {
   clearTimeout(finaleIdleHandle);
+  if (spectator || window.ninthWeb) return;
   finaleIdleHandle = setTimeout(() => ackAndHandoff(), 30_000);
 }
 
@@ -198,7 +205,7 @@ async function ackAndHandoff() {
   busy = true;
   try {
     clearTimeout(finaleIdleHandle);
-    state = await api('finale/ack', {});
+    state = await api('finale/ack', window.ninthWeb ? {id: state.id} : {});
     session = null;
     finaleRendered = false;
     handoffActive = true;
@@ -260,6 +267,11 @@ async function renew() {
 
 async function refresh() {
   state = await api('state');
+  if (window.ninthWeb && session && session.session !== state.activeSession) {
+    session = null;
+    stopTimers();
+  }
+  if (!state.complete) finaleRendered = false;
   render();
 }
 
@@ -267,6 +279,7 @@ const start = async () => {
   if (state.complete) return ackAndHandoff();
   const data = await api('session', {});
   session = data;
+  if (window.ninthWeb) notice('');
   renderGraph(data.graph);
   render();
   startTimers();
@@ -304,6 +317,7 @@ const hint = async () => {
 const quit = async () => {
   await api('quit', {session: session.session});
   session = null;
+  if (window.ninthWeb) notice('');
   stopTimers();
   await refresh();
   $('start').focus();
@@ -345,6 +359,6 @@ renderMute();
 try {
   await refresh();
 } catch {
-  notice('Connection unavailable. Start the local server and reload.', true);
+  notice(window.ninthWeb ? 'Local storage unavailable. Allow site storage and reload.' : 'Connection unavailable. Start the local server and reload.', true);
 }
 if (spectator) setInterval(() => refresh().catch(() => notice('Connection interrupted.', true)), 1000);

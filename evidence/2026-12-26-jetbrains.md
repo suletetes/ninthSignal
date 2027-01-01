@@ -34,8 +34,8 @@ Reviewed the diff in WebStorm before accepting. The change is minimal, touches o
 
 ## Screenshots
 
-- `[FILL if saved: evidence/2026-12-26-junie-diff.png — Junie task and IDE diff]`
-- `[FILL if saved: evidence/2026-12-26-ide-tests.png — npm test output in WebStorm terminal]`
+- [WebStorm unified diff](2026-12-30-webstorm-diff.png) captured on December 30, 2026 by reopening the versions of the test file immediately before and after commit `22679ee`. The window header was excluded to keep local paths private.
+- Original screenshots of the December 26 Junie conversation and terminal run were unavailable.
 
 ## Redaction check
 

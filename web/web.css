@@ -1,0 +1,33 @@
+#offline{color:var(--accent)}
+header,footer,.actions{flex-wrap:wrap}
+#feedback{margin-top:14px;padding:14px;font-size:16px;scroll-margin-block:20px}
+#start{margin-top:22px}
+#start + .network{margin-top:18px}
+#finale .actions button{flex:1 1 160px}
+#finale .actions .primary{flex:2 1 215px}
+#choices button{padding-inline:8px}
+#play .actions button{padding-inline:8px}
+@media(max-height:900px){
+  header,footer{padding-block:10px}
+  main{padding-block:18px;row-gap:18px}
+  .intro h1{font-size:clamp(40px,5.3vw,72px);margin-block:14px}
+  .network{padding:16px}
+  .nodes svg{max-height:clamp(145px,24vh,230px)}
+  #play{padding:18px}
+  #play h1,#play .lede,#play .timer{margin-block:8px}
+  #graph{margin-top:10px}
+  #graph svg{max-height:36vh}
+}
+@media(max-width:570px){
+  header,footer{gap:4px}
+  .status{gap:6px}
+  .status i{display:none}
+  #offline{letter-spacing:0}
+  .actions button{min-width:0}
+  .network-bottom{gap:6px}
+  .network-bottom strong{font-size:20px}
+  main{padding-inline:16px}
+  #play{padding-inline:12px}
+  #choices{gap:6px}
+  #choices button{font-size:16px}
+}

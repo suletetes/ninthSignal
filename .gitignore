@@ -5,3 +5,7 @@ admin_accessKeys*
 *.pem
 *.key
 .idea/
+walkthrough
+demo
+.wrangler/
+submission/

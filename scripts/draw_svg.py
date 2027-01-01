@@ -2,14 +2,13 @@
 """
 Hand-authored, grid-aligned SVG architecture diagrams for Ninth Signal.
 
-Every node carries a custom vector icon; symbols are vector paths (no font
-glyphs). Edges use color-matched arrow markers and dark-backed label pills on
-dedicated routing lanes so nothing crosses a node or another label.
+Icons, labels and connectors share a grid across the four views.
 
 Run: python scripts/draw_svg.py
 """
 from __future__ import annotations
 
+import argparse
 import math
 import os
 from pathlib import Path
@@ -31,7 +30,6 @@ GOLD = "#F4C77B"
 CORAL = "#FF9C9C"
 BLUE = "#55D9F4"
 
-SOLID, ASYNC, SECURE, ERROR = CYAN, BLUE, GOLD, CORAL
 FONT = "Segoe UI,Helvetica Neue,Arial,sans-serif"
 MONO = "Consolas,SFMono-Regular,Menlo,monospace"
 
@@ -116,220 +114,176 @@ def icon(name: str, color: str = CYAN) -> str:
     return icons.get(name, icons["server"])
 
 
-def node(x: float, y: float, icon_name: str, title: str, subtitle: str = "",
-         color: str = CYAN, w: float = 210, h: float = 104) -> str:
-    cx, cy = x + 34, y + h / 2 - 6
-    title_y = y + h / 2 - 10 if subtitle else y + h / 2 + 6
-    return f'''
-    <g class="node">
-      <rect x="{x}" y="{y}" width="{w}" height="{h}" rx="14" fill="{PANEL2}" stroke="{color}" stroke-opacity=".78" stroke-width="1.6"/>
-      <rect x="{x}" y="{y}" width="4" height="{h}" rx="2" fill="{color}"/>
-      <g transform="translate({cx-24},{cy-24})">{icon(icon_name, color)}</g>
-      <text x="{x+70}" y="{title_y}" fill="{TEXT}" font-family="{FONT}" font-size="15" font-weight="600">{esc(title)}</text>
-      {f'<text x="{x+70}" y="{title_y+20}" fill="{MUTED}" font-family="{MONO}" font-size="11">{esc(subtitle)}</text>' if subtitle else ''}
-    </g>'''
+def text(x, y, value, size=20, color=TEXT, bold=False, mono=False, anchor="start"):
+    family = "Consolas, monospace" if mono else "Segoe UI, Arial, sans-serif"
+    return (f'<text x="{x}" y="{y}" text-anchor="{anchor}" fill="{color}" '
+            f'font-family="{family}" font-size="{size}" font-weight="{700 if bold else 400}">'
+            f'{esc(value)}</text>')
 
 
-def zone(x: float, y: float, w: float, h: float, label: str, color: str = LINE) -> str:
-    return f'''
-    <g class="zone">
-      <rect x="{x}" y="{y}" width="{w}" height="{h}" rx="18" fill="{PANEL}" fill-opacity=".55" stroke="{color}" stroke-width="1.3" stroke-dasharray="6 5"/>
-      <text x="{x+18}" y="{y+26}" fill="{color}" font-family="{MONO}" font-size="11" letter-spacing="1.5">{esc(label.upper())}</text>
-    </g>'''
+def box(x, y, w, h, color=LINE, fill=PANEL, radius=16):
+    return (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{radius}" '
+            f'fill="{fill}" stroke="{color}" stroke-width="1.5"/>')
 
 
-def edge(d: str, color: str = SOLID, label: str = "", label_x: float = 0,
-         label_y: float = 0, dashed: bool = False, arrow: bool = True) -> str:
-    dash = ' stroke-dasharray="6 5"' if dashed else ""
-    marker = f' marker-end="url(#arrow-{color.lstrip("#")})"' if arrow else ""
-    pill = ""
-    if label:
-        pw = len(label) * 7.0 + 18
-        pill = (f'<rect x="{label_x - pw/2:.1f}" y="{label_y - 14:.1f}" width="{pw:.1f}" height="20" rx="6" '
-                f'fill="{BG}" fill-opacity=".96" stroke="{color}" stroke-opacity=".35" stroke-width="1"/>'
-                f'<text x="{label_x:.1f}" y="{label_y:.1f}" fill="{color}" font-family="{MONO}" '
-                f'font-size="11" text-anchor="middle">{esc(label)}</text>')
-    return f'''
-    <g class="edge">
-      <path d="{d}" fill="none" stroke="{color}" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"{dash}{marker}/>
-      {pill}
-    </g>'''
+def arrow(x, y, end, color=CYAN, dashed=False):
+    """Horizontal connector with a fixed-size head at either end."""
+    direction = 1 if end > x else -1
+    tip = end - 13 * direction
+    dash = 'stroke-dasharray="7 6"' if dashed else ''
+    return (f'<path d="M{x} {y}H{tip}" stroke="{color}" stroke-width="3" {dash}/>'
+            f'<path d="M{end} {y}l{-14*direction} -7v14Z" fill="{color}"/>')
 
 
-def marker_defs() -> str:
-    return "\n".join(
-        f'''<marker id="arrow-{c.lstrip("#")}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0 1L9 5L0 9z" fill="{c}"/></marker>'''
-        for c in (SOLID, ASYNC, SECURE, ERROR)
-    )
+def badge(x, y, name, color):
+    return (box(x, y, 54, 54, LINE, BG, 13)
+            + f'<g transform="translate({x+3} {y+3})">{icon(name, color)}</g>')
 
 
-def svg_wrap(title: str, eyebrow: str, width: int, height: int, body: str) -> str:
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}" role="img" aria-label="{esc(title)}">
-  <defs>
-    <radialGradient id="glow" cx="18%" cy="18%" r="70%">
-      <stop offset="0%" stop-color="#132C36"/><stop offset="100%" stop-color="{BG}"/>
-    </radialGradient>
-    <linearGradient id="bar" x1="0" x2="1"><stop offset="0%" stop-color="{CYAN}"/><stop offset="100%" stop-color="{BLUE}"/></linearGradient>
-    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-      <path d="M40 0H0V40" fill="none" stroke="{LINE}" stroke-opacity=".28" stroke-width="1"/>
-    </pattern>
-    {marker_defs()}
-  </defs>
-  <rect width="{width}" height="{height}" fill="url(#glow)"/>
-  <rect width="{width}" height="{height}" fill="url(#grid)"/>
-  <rect x="0" y="0" width="{width}" height="4" fill="url(#bar)"/>
-  <text x="48" y="56" fill="{CYAN}" font-family="{MONO}" font-size="12" letter-spacing="2.5">{esc(eyebrow)}</text>
-  <text x="48" y="96" fill="{TEXT}" font-family="{FONT}" font-size="30" font-weight="700">{esc(title)}</text>
-  <line x1="48" y1="118" x2="{width-48}" y2="118" stroke="{LINE}" stroke-width="1.2"/>
-  {body}
-  <line x1="48" y1="{height-58}" x2="{width-48}" y2="{height-58}" stroke="{LINE}" stroke-width="1"/>
-  <text x="48" y="{height-28}" fill="{MUTED}" font-family="{MONO}" font-size="11" letter-spacing="1">NINTH SIGNAL  ·  OFFLINE KIOSK ARCHITECTURE  ·  19,683 → 1</text>
+def page(number, title, summary, body, note):
+    dots = ''.join(f'<circle cx="{1200+i*22}" cy="48" r="5" '
+                   f'fill="{CYAN if i < number else LINE}"/>' for i in range(9))
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 780"
+ width="1440" height="780" role="img" aria-labelledby="title desc">
+<title id="title">{esc(title)}</title>
+<desc id="desc">{esc(summary)} {esc(note)}</desc>
+<defs>
+ <radialGradient id="sky" cx="12%" cy="0%" r="95%">
+  <stop stop-color="#113039"/><stop offset="1" stop-color="{BG}"/>
+ </radialGradient>
+</defs>
+<rect width="1440" height="780" fill="url(#sky)"/>
+<path d="M52 48l15-15 15 15-15 15Z M61 48l6-6 6 6-6 6Z" stroke="{CYAN}" stroke-width="3" fill="none"/>
+{text(98,55,"NINTH SIGNAL",20,TEXT,True)}
+{text(277,55,"/   ARCHITECTURE",18,MUTED,False,True)}
+{text(1068,55,f"0{number} / 04",19,CYAN,True,True)}
+{dots}
+{text(52,124,title,50,TEXT,True)}
+{text(54,165,summary,23,"#BED0DC")}
+{''.join(body)}
+<path d="M54 697H1386" stroke="{LINE}" stroke-width="2"/>
+<circle cx="65" cy="737" r="6" fill="{CYAN}"/>
+{text(88,744,note,21,"#C8D9E2")}
 </svg>'''
 
 
-# ── 1. System Context ────────────────────────────────────────────────────────
-# Grid: Actors x=70..290 | UIs x=385..595 | API/Spec x=650..1000 | State x=1095..1340
-# Horizontal edge lanes: y=222 (top), y=365 (mid), y=505 (bottom)
-def diagram_context() -> str:
-    W, H = 1440, 780
-    b = [
-        zone(40, 150, 1360, 565, "Local kiosk machine  ·  127.0.0.1 only  ·  zero network requests", CYAN),
-        zone(360, 195, 680, 475, "Browser layer", LINE),
-        zone(1060, 195, 295, 475, "Persistent state", GOLD),
-        node(70, 255, "people", "Visitors", "9 sequential", CYAN, 220, 105),
-        node(70, 445, "user", "Operator", "local password", GOLD, 220, 105),
-        node(390, 255, "browser", "Kiosk UI", "public/app.js", CYAN, 205, 105),
-        node(390, 445, "terminal", "Operator UI", "public/operator.js", GOLD, 205, 105),
-        node(640, 355, "server", "Node HTTP API", "server.mjs", BLUE, 205, 115),
-        node(875, 235, "eye", "Spectator UI", "read-only", ASYNC, 150, 100),
-        node(1085, 255, "database", "SQLite WAL", "practice / live", GOLD, 245, 105),
-        node(1085, 445, "backup", "Backups", "checksummed", GOLD, 245, 105),
-        # Actors -> UIs (straight horizontal)
-        edge("M290 307 H380", CYAN, "one action", 335, 290),
-        edge("M290 497 H380", GOLD, "password + CSRF", 335, 480, dashed=True),
-        # UIs -> API (clean L-bends)
-        edge("M595 307 H620 V390 H630", CYAN),
-        edge("M595 497 H620 V435 H630", GOLD, "", dashed=True),
-        # API -> SQLite (upper lane y=200, clear of Spectator UI)
-        edge("M845 375 C920 200 1010 200 1075 285", CYAN, "atomic tx", 985, 205),
-        # API -> Spectator UI (direct short lane to its bottom)
-        edge("M845 400 C870 365 900 355 935 345", ASYNC, "1s snapshot", 900, 385, dashed=True),
-        # API -> Backups (lower lane y=560)
-        edge("M845 445 C940 560 1020 560 1075 495", GOLD, "backup / export", 970, 575, dashed=True),
-        # SQLite -> Backups
-        edge("M1205 360 V435", GOLD, "", dashed=True),
+def row(x, y, w, name, title, detail, color):
+    return (box(x, y, w, 122) + badge(x+20, y+34, name, color)
+            + text(x+94, y+52, title, 25, color, True)
+            + text(x+94, y+85, detail, 19, TEXT))
+
+
+def heading(x, label, color=MUTED):
+    return text(x, 222, label, 18, color, True, True)
+
+
+def diagram_context():
+    body = [heading(54, "BROWSER VIEWS"), heading(566, "LOCAL PROCESS"),
+            heading(1040, "ON DISK")]
+    for y, name, title, detail, color in [
+        (244, "people", "Player kiosk", "Start, ask for hints, answer", CYAN),
+        (394, "eye", "Spectator display", "Poll progress every second", BLUE),
+        (544, "terminal", "Operator console", "Sign in to manage the kiosk", GOLD),
+    ]:
+        body += [row(54, y, 388, name, title, detail, color),
+                 arrow(450, y+61, 558, color, color == BLUE)]
+    body += [box(566, 244, 350, 422, CYAN, "#10272F"),
+             badge(594, 272, "server", CYAN),
+             text(594, 371, "Node.js server", 32, TEXT, True),
+             text(594, 407, "127.0.0.1:4173", 21, CYAN, False, True),
+             '<path d="M594 439H888" stroke="#36545E"/>',
+             text(594, 480, "HTTP API", 23, TEXT, True),
+             text(594, 511, "Checks access and sessions", 19, MUTED),
+             text(594, 570, "Puzzle engine", 23, TEXT, True),
+             text(594, 601, "Builds and checks puzzles", 19, MUTED)]
+    for y, name, title, detail, color in [
+        (244, "database", "SQLite", "Mission and receipts", CYAN),
+        (394, "backup", "Backups", "Database and checksum", BLUE),
+        (544, "file", "JSON export", "Operator download", GOLD),
+    ]:
+        body += [arrow(924, y+61, 1032, color), row(1040, y, 346, name, title, detail, color)]
+    return page(1, "System context", "Three browser views share one mission on a local kiosk.",
+                body, "Practice and live events use separate SQLite files. Players need no account or internet connection.")
+
+
+def stages(steps):
+    parts = []
+    for i, (name, title, lines, color) in enumerate(steps):
+        x = 54 + i * 350
+        parts += [box(x, 238, 282, 237), badge(x+20, 259, name, color),
+                  text(x+258, 295, f"0{i+1}", 24, color, True, True, "end"),
+                  text(x+20, 358, title, 26, TEXT, True)]
+        for j, line in enumerate(lines):
+            parts.append(text(x+20, 401+30*j, line, 20, "#C2D3DE"))
+        if i:
+            parts.append(arrow(x-60, 356, x-8))
+    return parts
+
+
+def alternatives(entries):
+    parts = []
+    for i, (label, first, second, color) in enumerate(entries):
+        x = 54 + i*452
+        parts += [f'<path d="M{x} 542h428" stroke="{LINE}" stroke-width="2"/>',
+                  f'<path d="M{x} 542h48" stroke="{color}" stroke-width="4"/>',
+                  text(x, 581, label, 23, color, True),
+                  text(x, 619, first, 20), text(x, 648, second, 20)]
+    return parts
+
+
+def diagram_flow():
+    body = [heading(54, "POST /api/answer", CYAN), heading(404, "SQLITE   /   BEGIN IMMEDIATE")]
+    body += stages([
+        ("browser", "Submit an exit", ["Send the choice, session,", "version and retry key."], CYAN),
+        ("shield", "Check the request", ["Look up prior receipts.", "Check session and slot."], GOLD),
+        ("network", "Solve the puzzle", ["Rebuild from the seed.", "Compare the live exit."], BLUE),
+        ("certificate", "Commit the clue", ["Save the certificate,", "receipt and new state."], CYAN),
+    ])
+    body += alternatives([
+        ("Matching retry", "Return the saved receipt for the same", "key, session and choice.", BLUE),
+        ("Wrong exit", "Keep the slot open. The player can", "request a hint and try again.", GOLD),
+        ("Stale or expired", "A stale version returns HTTP 409.", "An expired session returns HTTP 410.", CORAL),
+    ])
+    return page(2, "Contribution request flow", "One accepted answer fills one slot, even when a browser retries the request.",
+                body, "The server commits the transaction before returning success. A unique mission and slot pair prevents duplicate contributions.")
+
+
+def diagram_data():
+    body = [heading(54, "LOCAL SERVER"), heading(534, "ACCESS RULE"), heading(1014, "RECIPIENT")]
+    lanes = [
+        ("database", "Mission state", "Symbols and progress", "browser", "Public snapshot", "GET /api/state", "people", "Player kiosk", "No mission seed", CYAN),
+        ("database", "Mission state", "Same shared progress", "eye", "Spectator snapshot", "GET /api/spectator", "eye", "Public display", "No session details", BLUE),
+        ("key", "Private records", "Seed, archive and events", "shield", "Operator sign-in", "Session cookie required", "file", "JSON export", "Includes mission seeds", GOLD),
     ]
-    return svg_wrap("System Context", "01 / WHO TOUCHES THE KIOSK", W, H, "\n".join(b))
+    for i, lane in enumerate(lanes):
+        y = 244 + i * 150
+        for j in range(3):
+            x = 54 + j * 480
+            body.append(row(x, y, 372, *lane[j*3:j*3+3], lane[-1]))
+            if j:
+                body.append(arrow(x-100, y+61, x-8, lane[-1], i == 1))
+    return page(3, "Data and trust boundaries", "Public views show progress. Only an authenticated operator can download the full mission record.",
+                body, "Keep exports private. The offline verifier uses each seed to rebuild puzzles, check certificates and validate the manifest.")
 
 
-# ── 2. Contribution Request Flow ────────────────────────────────────────────
-# Straight primary chain on 3 clean rows; failure paths on right column.
-def diagram_flow() -> str:
-    W, H = 1440, 780
-    b = [
-        zone(40, 150, 320, 560, "Browser  ·  no authority", CYAN),
-        zone(395, 150, 735, 560, "Server  ·  owns answers, clocks, state", BLUE),
-        zone(1165, 150, 235, 560, "Failure paths", CORAL),
-        node(70, 225, "network", "Attract + graph", "inherited state", CYAN, 260, 105),
-        node(70, 445, "certificate", "Choice + key", "idempotency UUID", CYAN, 260, 105),
-        node(430, 190, "shield", "Validate", "session · version · key", BLUE, 215, 100),
-        node(430, 385, "network", "Pure engine", "puzzle(seed, slot)", BLUE, 215, 100),
-        node(710, 190, "server", "BEGIN IMMEDIATE", "unique(mission,slot)", BLUE, 235, 100),
-        node(710, 385, "certificate", "Certificate", "SHA-256 prior/result", CYAN, 235, 100),
-        node(710, 565, "database", "Receipts", "duplicate replays", ASYNC, 235, 100),
-        node(1190, 245, "clock", "Wrong answer", "hint → guided", GOLD, 185, 100),
-        node(1190, 475, "warning", "Stale / expired", "409 / 410", CORAL, 185, 100),
-        # Browser -> Validate (two horizontal lanes that meet at Validate's left edge)
-        edge("M330 277 H420", CYAN, "POST /session", 290, 205),
-        edge("M330 497 C370 497 385 240 420 240", CYAN, "POST /answer", 285, 365),
-        # Validate -> BEGIN IMMEDIATE
-        edge("M645 240 H700", BLUE),
-        # Validate -> Pure engine
-        edge("M535 290 V375", BLUE),
-        # Pure engine -> Certificate
-        edge("M645 435 H700", BLUE, "trace", 672, 420),
-        # BEGIN IMMEDIATE -> Certificate (correct)
-        edge("M825 290 V375", CYAN, "correct", 875, 335),
-        # Certificate -> Receipts
-        edge("M825 485 V555", ASYNC, "store", 875, 525, dashed=True),
-        # Wrong answer path: top lane y=160 (clear of cards)
-        edge("M645 205 C800 150 1030 150 1180 270", GOLD, "wrong", 1000, 150, dashed=True),
-        # Conflict path: bottom lane y=675 (clear of cards)
-        edge("M945 290 C1050 675 1100 675 1180 530", CORAL, "conflict", 1040, 675, dashed=True),
-    ]
-    return svg_wrap("Contribution Request Flow", "02 / ONE ACCEPTED CLUE, END TO END", W, H, "\n".join(b))
+def diagram_ops():
+    body = [heading(54, "OPERATOR CONSOLE   /   PLANNED RESTORE", GOLD)]
+    body += stages([
+        ("backup", "Create a backup", ["Save a SQLite copy", "and its checksum."], BLUE),
+        ("pause", "Pause the kiosk", ["Block new play and", "freeze the idle clock."], GOLD),
+        ("shield", "Restore a copy", ["Check integrity and", "the certificate chain."], GOLD),
+        ("verify", "Resume play", ["Review the restored", "state, then resume."], CYAN),
+    ])
+    body += alternatives([
+        ("Unreadable state", "Recovery blocks play with HTTP 503.", "The operator can restore directly.", CORAL),
+        ("After a restore", "The kiosk stays paused. The previous", "database remains on disk.", GOLD),
+        ("Starting a new event", "Confirm to archive the current mission", "and begin a fresh one.", BLUE),
+    ])
+    return page(4, "Operations and recovery", "Restore a saved mission without losing the previous database.",
+                body, "A normal restore requires a paused kiosk. Recovery mode also permits a restore when the current state cannot load.")
 
 
-# ── 3. Data & Trust Boundaries ───────────────────────────────────────────────
-# Four vertical columns; all cross-column curves use dedicated top/bottom lanes.
-def diagram_data() -> str:
-    W, H = 1440, 780
-    b = [
-        zone(40, 150, 285, 560, "Server-only secrets", CORAL),
-        zone(360, 150, 395, 560, "SQLite tables", GOLD),
-        zone(790, 150, 315, 560, "Public surfaces", BLUE),
-        zone(1140, 150, 260, 560, "Operator / offline", CYAN),
-        node(70, 245, "key", "Mission seed", "random UUID", CORAL, 225, 105),
-        node(70, 455, "key", "Operator password", "local file / env", CORAL, 225, 105),
-        node(390, 205, "database", "state", "accepted symbols", GOLD, 330, 88),
-        node(390, 312, "database", "contributions", "certificates", GOLD, 330, 88),
-        node(390, 419, "database", "receipts · events", "idempotency · audit", ASYNC, 330, 88),
-        node(390, 526, "database", "archive", "completed missions", ASYNC, 330, 88),
-        node(825, 245, "browser", "GET /api/state", "csrf + version", BLUE, 245, 100),
-        node(825, 455, "eye", "GET /api/spectator", "aggregate only", BLUE, 245, 100),
-        node(1170, 245, "file", "Export JSON", "seed + certs", GOLD, 205, 100),
-        node(1170, 455, "verify", "verify.mjs", "recompute offline", CYAN, 205, 100),
-        # Trust boundary marker (no arrow): seed never reaches public surfaces
-        edge("M295 297 H385", CORAL, "never public", 340, 282, dashed=True, arrow=False),
-        # state -> /api/state
-        edge("M720 249 H815", BLUE),
-        # receipts/events -> /api/spectator
-        edge("M720 463 H815", ASYNC, "", dashed=True),
-        # contributions -> Export JSON (top lane y=175)
-        edge("M720 356 C900 175 1040 175 1160 275", GOLD, "export", 980, 175, dashed=True),
-        # Export JSON -> verify.mjs
-        edge("M1272 345 V445", CYAN),
-        # Mission seed + Operator password -> verify.mjs (bottom lane y=695)
-        edge("M182 560 C200 695 1000 695 1160 510", CYAN, "recompute from seed", 720, 695, dashed=True),
-    ]
-    return svg_wrap("Data & Trust Boundaries", "03 / WHAT IS STORED AND WHO SEES WHAT", W, H, "\n".join(b))
 
-
-# ── 4. Operations & Recovery ─────────────────────────────────────────────────
-# Clean left-to-right lifecycle with dedicated top/bottom lanes.
-def diagram_ops() -> str:
-    W, H = 1440, 780
-    b = [
-        zone(40, 150, 1360, 560, "Operator lifecycle  ·  fail closed, never silent reset", LINE),
-        node(80, 370, "verify", "Running", "WAL + FULL", CYAN, 205, 105),
-        node(370, 245, "pause", "Paused", "clock frozen", GOLD, 205, 105),
-        node(370, 500, "backup", "Backup", "integrity_check", CYAN, 205, 105),
-        node(710, 245, "warning", "Recovery", "503 · no reset", CORAL, 205, 105),
-        node(710, 500, "shield", "Restore", "validate chain", CYAN, 205, 105),
-        node(1050, 245, "backup", "Previous DB", ".prev-*.sqlite", ASYNC, 205, 105),
-        node(1050, 500, "server", "New event", "archive + confirm", BLUE, 205, 105),
-        # Running -> Paused (upper lane)
-        edge("M285 395 C320 310 330 295 360 295", GOLD, "pause", 320, 330),
-        # Paused -> Running (lower lane)
-        edge("M360 320 C330 405 320 425 285 445", CYAN, "resume", 320, 430),
-        # Running -> Backup
-        edge("M285 445 C320 500 330 535 360 550", ASYNC, "backup API", 320, 530, dashed=True),
-        # Corruption detected -> Recovery (top lane y=185)
-        edge("M180 370 C300 165 540 165 700 265", CORAL, "corrupt / unknown", 490, 165, dashed=True),
-        # Recovery -> Restore (paused)
-        edge("M812 350 V490", CYAN, "restore (paused)", 885, 420),
-        # Restore -> Previous DB (keeps)
-        edge("M915 550 H1040", ASYNC, "keeps", 980, 535, dashed=True),
-        # Restore -> Paused (validated) via upper-middle lane y=205
-        edge("M710 545 C650 205 540 205 475 245", CYAN, "validated", 590, 205, dashed=True),
-        # Paused -> New event (new event) via bottom lane y=695
-        edge("M575 350 C700 695 960 695 1045 555", BLUE, "new event", 810, 695, dashed=True),
-    ]
-    return svg_wrap("Operations & Recovery", "04 / PAUSE, BACKUP, RESTORE, NEW EVENT", W, H, "\n".join(b))
-
-
-# ── Thumbnail ────────────────────────────────────────────────────────────────
 def symbol_path(symbol: str, x: float, y: float, color: str, size: float = 9) -> str:
     if symbol == "△":
         return f'<path d="M{x} {y-size} L{x+size} {y+size*0.8} L{x-size} {y+size*0.8} Z" fill="none" stroke="{color}" stroke-width="2" stroke-linejoin="round"/>'
@@ -387,6 +341,9 @@ def thumbnail() -> str:
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--diagrams-only", action="store_true", help="Leave the social artwork untouched")
+    args = parser.parse_args()
     diagrams = [
         ("01-system-context", diagram_context()),
         ("02-request-flow", diagram_flow()),
@@ -397,15 +354,18 @@ def main():
         (OUT / f"{name}.svg").write_text(content, encoding="utf-8")
         print("SVG:", OUT / f"{name}.svg")
 
-    thumb = OUT / "thumbnail.svg"
-    thumb.write_text(thumbnail(), encoding="utf-8")
-    print("SVG:", thumb)
-
     import cairosvg
     for name, content in diagrams:
         png = OUT / f"{name}.png"
         cairosvg.svg2png(bytestring=content.encode(), write_to=str(png), scale=3.0)
         print("PNG:", png)
+    if args.diagrams_only:
+        return
+
+    thumb = OUT / "thumbnail.svg"
+    thumb.write_text(thumbnail(), encoding="utf-8")
+    print("SVG:", thumb)
+
     for name, scale in [("thumbnail", 4.0), ("thumbnail-social", 3.0)]:
         png = OUT / f"{name}.png"
         cairosvg.svg2png(bytestring=thumb.read_bytes(), write_to=str(png), scale=scale)
